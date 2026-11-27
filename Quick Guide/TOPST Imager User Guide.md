@@ -8,6 +8,8 @@ TOPST Imager installs an operating system or firmware on a TOPST board. You do n
 
 > **About the screenshots:** Red boxes and numbered circles were added only for this guide. They do not appear in TOPST Imager. Windows and Linux screenshots use the light theme. Dark-theme screens work in the same way.
 
+> Progress values and port names in the flashing examples are illustrative.
+
 ## 1. Words You Will See
 
 | Word | Simple meaning |
@@ -131,6 +133,11 @@ Selecting **Cancel** at this point does not erase the board.
 
 D3-G uses three flashing setup steps on Windows.
 
+### Preparation: Hardware Connections
+
+1. Connect a **5V 5A power adapter** to D3-G and supply power.
+2. Connect the board's FWDN USB Type-C port to the PC with a **USB Type-C data cable**.
+
 ### Step 1: Install the VTC Driver
 
 ![Install the D3-G VTC driver](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/TOPST%20Imager%20D3-G%20Driver%20Installation.png)
@@ -151,13 +158,14 @@ You normally install this driver only once on each Windows computer. If you canc
 2. Press and hold the **BOOT** button.
 3. While holding the **BOOT** button, press and release the **RESET** button.
 4. Release the **BOOT** button.
-5. Connect the FWDN USB Type-C data cable firmly.
-6. Select **Check Again** if the status does not refresh automatically.
-7. When the status changes to connected, select **Start Flashing**.
+5. Select **Check Again** if the status does not refresh automatically.
+6. When the status changes to connected, select **Start Flashing**.
 
 In Windows Device Manager, a connected D3-G may appear under Universal Serial Bus controllers with a name similar to `Telechips TCCxxxx VTC USB Driver`.
 
 ### Step 3: Flashing
+
+![TOPST Imager D3-G Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/TOPST%20Imager%20D3-G%20Flashing.png)
 
 For an official image, the screen shows separate progress for:
 
@@ -171,20 +179,27 @@ Each progress value changes from 0% to 100%. Wait for the **Complete** screen be
 
 AI-G uses three flashing setup steps.
 
+### Preparation: Hardware Connections
+
+1. Connect a **5V 5A power adapter** to AI-G and supply power.
+2. Connect the board's FWDN USB Type-C port to the PC with a **USB Type-C data cable**.
+3. Connect AI-G directly to the PC with an **Ethernet cable**.
+
 ### Step 1: Ethernet Setup
 
 ![AI-G Ethernet adapter and network setup](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/TOPST%20Imager%20AI-G%20Ethernet%20Setup.png)
 
-1. Connect the computer directly to AI-G with an Ethernet cable.
-2. Open Windows network adapter settings (`Win + R`, enter `ncpa.cpl`) and open the IPv4 properties of the wired adapter connected to AI-G.
-3. Set the address to `192.168.0.8` and subnet mask to `255.255.255.0` (prefix `24`). Leave Gateway and DNS empty unless your network administrator specifies otherwise.
-4. Apply the settings and return to TOPST Imager.
-5. Select that wired Ethernet adapter, and select **Refresh** if needed. Do not select Wi-Fi.
-6. When **PC Network Setup Complete** appears, select **Next**.
+1. Open Windows network adapter settings (`Win + R`, enter `ncpa.cpl`) and open the IPv4 properties of the wired adapter connected to AI-G.
+2. Set the address to `192.168.0.8` and subnet mask to `255.255.255.0` (prefix `24`). Leave Gateway and DNS empty unless your network administrator specifies otherwise.
+3. Apply the settings and return to TOPST Imager.
+4. Select that wired Ethernet adapter, and select **Refresh** if needed. Do not select Wi-Fi.
+5. When **PC Network Setup Complete** appears, select **Next**.
 
 TOPST Imager checks the adapter settings; it does not change or restore them. After using AI-G, restore your previous network settings yourself if needed.
 
 ### Step 2: Boot Mode and COM Port
+
+![TOPST Imager AI-G Boot Mode and COM Port](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/TOPST%20Imager%20AI-G%20Boot%20Mode%20and%20COM%20Port.png)
 
 1. Follow the on-screen boot-mode animation.
 2. Press and hold the **BOOT** button.
@@ -198,11 +213,18 @@ If several COM ports are listed, disconnect the AI-G USB cable briefly. The port
 
 ### Step 3: Flashing
 
+![TOPST Imager AI-G Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/TOPST%20Imager%20AI-G%20Flashing.png)
+
 Wait until flashing reaches 100% and the **Complete** screen appears.
 
 ## 5. Flash VCP-G on Windows
 
 VCP-G uses two flashing setup steps.
+
+### Preparation: Hardware Connections
+
+1. Connect a **12V 1A power adapter** to VCP-G and supply power.
+2. Connect the board's FWDN USB Type-C port to the PC with a **USB Type-C data cable**.
 
 ### Step 1: Boot Mode and COM Port
 
@@ -215,9 +237,13 @@ VCP-G uses two flashing setup steps.
 
 ### Step 2: Flashing
 
+![TOPST Imager VCP-G Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/TOPST%20Imager%20VCP-G%20Flashing.png)
+
 Wait until flashing reaches 100% and the **Complete** screen appears.
 
 ## 6. Use a Custom Image on Windows
+
+### 6.1 Select a Custom Image
 
 **D3-G / AI-G (.fai)**
 
@@ -241,11 +267,23 @@ Use the correct file type:
 
 A custom image is already on the computer, so the **Download** and **Extract** progress rows are hidden. The same board-specific driver, network, boot-mode, COM-port, and flashing steps still apply.
 
+### 6.2 Flashing
+
+**D3-G / AI-G (.fai)**
+
+![TOPST Imager Custom FAI Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/TOPST%20Imager%20Custom%20FAI%20Flashing.png)
+
+**VCP-G (.rom)**
+
+![TOPST Imager Custom ROM Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/TOPST%20Imager%20Custom%20ROM%20Flashing.png)
+
 ---
 
 # Linux
 
-## 1. Linux Requirements
+## 1. Install TOPST Imager
+
+### 1.1 Requirements
 
 Use the package built for your supported Ubuntu/Debian release on a **64-bit Intel/AMD PC (`x86_64` / `amd64`)**. The current release does not support 32-bit x86 or ARM.
 
@@ -261,7 +299,7 @@ Log in at the PC's local graphical desktop. D3-G automatic USB access uses the a
 
 Start TOPST Imager and FWDN as your normal user. Administrator permission is used to install the package or, when required, to grant temporary AI-G/VCP-G serial-device access.
 
-## 2. Install and Start the Linux Package
+### 1.2 Installation
 
 Download the official `.deb` package for your supported OS. For **v0.9.0-b**, the Debian package version is **`0.9.0~b`** and the filename is `topst-imager_0.9.0~b_amd64.deb`.
 
@@ -280,47 +318,64 @@ The package installs the app under `/opt/topst-imager` and a launcher in `/usr/b
 
 The developer `.tar.gz` package does not automatically install the Qt runtime or the D3-G udev rule. The user steps in this guide use the `.deb` package.
 
-## 3. Select the Image on Linux
+## 2. Select a Board, Operating System, and Version
 
-Board, operating-system, version, custom-image, and eMMC warning screens work the same way as the Windows screens in Sections 2 and 6.
+### 2.1 Select the Board
 
-**Board selection**
+![Select a TOPST board](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/Linux/TOPST%20Imager%20Board%20Selection.png)
 
-![Board selection](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/Linux/TOPST%20Imager%20Board%20Selection.png)
+1. Select the board that matches the product in front of you.
+2. Check that the row is highlighted and says **Selected**, and then select **Next**.
 
-**Operating system selection**
+You can also double-click a board to continue. If you choose the wrong board, select **Back** and choose again.
 
-![Operating system selection](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/Linux/TOPST%20Imager%20OS%20Selection.png)
+### 2.2 Select an Operating System
 
-**Version selection**
+![Select an official operating system or a custom image](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/Linux/TOPST%20Imager%20OS%20Selection.png)
 
-![Version selection](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/Linux/TOPST%20Imager%20Version%20Selection.png)
+1. Select an operating system supplied by TOPST.
+2. To use a file already stored on the computer, select **Use Custom Image**.
+3. Select **Next**, or double-click the selected row.
 
-**Data erasure confirmation**
+### 2.3 Select a Version
 
-![Data erasure confirmation](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/Linux/TOPST%20Imager%20eMMC%20Erase%20Warning.png)
+![Select an image version](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/Linux/TOPST%20Imager%20Version%20Selection.png)
 
-**D3-G / AI-G (.fai)**
+1. Select the required version. Check its description, release date, download size, and extracted size.
+2. Select **Flashing**.
 
-![D3-G / AI-G (.fai)](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/Linux/TOPST%20Imager%20Custom%20FAI%20Image.png)
+- **Online download** is the compressed file size transferred from the internet.
+- **Minimum required space** is the approximate disk space needed after extraction.
 
-**VCP-G (.rom)**
+Unless your project requires a specific release, use the latest stable or recommended version.
 
-![VCP-G (.rom)](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/Linux/TOPST%20Imager%20Custom%20ROM%20Image.png)
+### 2.4 Confirm Data Erasure
 
-## 4. Flash D3-G on Linux
+![Confirm the eMMC erase warning](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/Linux/TOPST%20Imager%20eMMC%20Erase%20Warning.png)
+
+1. Select **Cancel** if you need to check the board, image, or backup again.
+2. Select **Confirm** only when you understand that the selected board's eMMC data may be deleted.
+
+Selecting **Cancel** at this point does not erase the board.
+
+## 3. Flash D3-G on Linux
 
 D3-G has two flashing setup steps on Linux because the Windows VTC Driver Installer step is not shown.
+
+### Preparation: Hardware Connections
+
+Log in at the PC's local desktop and connect only one D3-G board.
+
+1. Connect a **5V 5A power adapter** to D3-G and supply power.
+2. Connect the board's FWDN USB Type-C port to the PC with a **USB Type-C data cable**.
 
 ### Step 1: Boot Mode and Board Detection
 
 ![D3-G boot mode and board detection on Linux](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/Linux/TOPST%20Imager%20D3-G%20Boot%20Mode.png)
 
-1. Log in at the PC's local desktop and connect only one D3-G board.
-2. Press and hold **BOOT**, press and release **RESET**, and then release **BOOT**.
-3. Connect the FWDN USB Type-C data cable.
-4. Select **Check Again** if needed.
-5. When the board is detected and **Start Flashing** is enabled, select **Start Flashing**.
+1. Press and hold **BOOT**, press and release **RESET**, and then release **BOOT**.
+2. Select **Check Again** if needed.
+3. When the board is detected and **Start Flashing** is enabled, select **Start Flashing**.
 
 The `.deb` installs a udev rule for the D3-G FWDN USB device (`140e:b201`). The operating system grants the active local desktop user read/write access on each USB connection, including USB re-enumeration during FWDN. **D3-G has no Grant Temporary Access button.** Its access is managed by the desktop session and USB connection, rather than an app-level temporary serial ACL.
 
@@ -328,13 +383,21 @@ If **Start Flashing** remains disabled, reconnect USB, repeat boot-mode entry, a
 
 ### Step 2: Flashing
 
+![TOPST Imager D3-G Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/Linux/TOPST%20Imager%20D3-G%20Flashing.png)
+
 Wait for download, extraction, and flashing to finish. Custom `.fai` images show only flashing progress.
 
 Wait for the **Complete** screen; an individual progress value reaching 100% does not by itself mean that all FWDN work has finished.
 
-## 5. Flash AI-G on Linux
+## 4. Flash AI-G on Linux
 
 AI-G has three flashing setup steps.
+
+### Preparation: Hardware Connections
+
+1. Connect a **5V 5A power adapter** to AI-G and supply power.
+2. Connect the board's FWDN USB Type-C port to the PC with a **USB Type-C data cable**.
+3. Connect AI-G directly to the PC with an **Ethernet cable**.
 
 ### Step 1: Ethernet Setup
 
@@ -354,6 +417,8 @@ Back in TOPST Imager, select the wired adapter connected to AI-G, select **Refre
 
 ### Step 2: Boot Mode, COM Port, and Temporary Access
 
+![TOPST Imager AI-G Boot Mode and COM Port](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/Linux/TOPST%20Imager%20AI-G%20Boot%20Mode%20and%20COM%20Port.png)
+
 1. Follow the boot-mode animation: hold **BOOT**, press and release **RESET**, then release **BOOT**.
 2. Select the AI-G port, such as `/dev/ttyUSB0` or `/dev/ttyACM0`.
 3. If **Grant Temporary Access** appears, select it and approve the system authentication dialog.
@@ -365,11 +430,18 @@ Temporary access is granted only to the selected serial device for the current u
 
 ### Step 3: Flashing
 
+![TOPST Imager AI-G Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/Linux/TOPST%20Imager%20AI-G%20Flashing.png)
+
 Wait until the **Complete** screen appears.
 
-## 6. Flash VCP-G on Linux
+## 5. Flash VCP-G on Linux
 
 VCP-G uses two flashing setup steps on Linux, just as it does on Windows.
+
+### Preparation: Hardware Connections
+
+1. Connect a **12V 1A power adapter** to VCP-G and supply power.
+2. Connect the board's FWDN USB Type-C port to the PC with a **USB Type-C data cable**.
 
 ### Step 1: Boot Mode, COM Port, and Temporary Access
 
@@ -384,7 +456,49 @@ As with AI-G, access is limited to the selected serial device and current user, 
 
 ### Step 2: Flashing
 
+![TOPST Imager VCP-G Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/Linux/TOPST%20Imager%20VCP-G%20Flashing.png)
+
 Wait until flashing reaches 100% and the **Complete** screen appears. A custom `.rom` image shows only flashing progress.
+
+## 6. Use a Custom Image on Linux
+
+### 6.1 Select a Custom Image
+
+**D3-G / AI-G (.fai)**
+
+![Custom FAI image selection for D3-G and AI-G](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/Linux/TOPST%20Imager%20Custom%20FAI%20Image.png)
+
+**VCP-G (.rom)**
+
+![Custom ROM image selection for VCP-G](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/Linux/TOPST%20Imager%20Custom%20ROM%20Image.png)
+
+1. Select the correct board first.
+2. On the operating-system screen, click **Use Custom Image** once.
+3. Select **Next**, or double-click **Use Custom Image**.
+4. Either drag the file into the drop area or select the browse button.
+5. Check the selected file name, and then continue.
+
+Use the correct file type:
+
+- D3-G: `.fai`
+- AI-G: `.fai`
+- VCP-G: `.rom`
+
+A custom image is already on the computer, so the **Download** and **Extract** progress rows are hidden. The same board-specific driver, network, boot-mode, COM-port, and flashing steps still apply.
+
+### 6.2 Flashing
+
+**D3-G / AI-G (.fai)**
+
+![TOPST Imager Custom FAI Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/Linux/TOPST%20Imager%20Custom%20FAI%20Flashing.png)
+
+**VCP-G (.rom)**
+
+![TOPST Imager Custom ROM Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/Linux/TOPST%20Imager%20Custom%20ROM%20Flashing.png)
+
+---
+
+# Troubleshooting and Reference
 
 ## 7. Downloads, Retries, and Temporary Files
 

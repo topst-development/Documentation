@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(GuideCapture LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Qml Quick)
+add_executable(guide-capture capture.cpp)
+target_link_libraries(guide-capture PRIVATE Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick)

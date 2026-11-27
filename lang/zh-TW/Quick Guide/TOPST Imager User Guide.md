@@ -8,6 +8,8 @@ TOPST Imager 用於在 TOPST 開發板上安裝作業系統或韌體。不需要
 
 > **關於畫面擷取：** 紅框和帶數字的圓圈僅為本指南加入，不會在 TOPST Imager 中顯示。圖片使用 Windows 與 Linux 的淺色佈景主題；深色主題的操作方式相同。
 
+> 燒錄範例畫面中的進度值與連接埠名稱僅供說明。
+
 ## 1. 畫面中的術語
 
 | 術語 | 簡單說明 |
@@ -131,6 +133,11 @@ TOPST Imager 用於在 TOPST 開發板上安裝作業系統或韌體。不需要
 
 Windows 上的 D3-G 燒錄設定分為三步。
 
+### 準備：連接硬體
+
+1. 將**5V 5A電源供應器**連接至D3-G並供電。
+2. 使用**USB Type-C資料傳輸線**將開發板的FWDN USB Type-C連接埠連接至PC。
+
 ### 步驟 1：安裝 VTC 驅動程式
 
 ![安裝 D3-G VTC 驅動程式](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/TOPST%20Imager%20D3-G%20Driver%20Installation.png)
@@ -151,13 +158,14 @@ Windows 上的 D3-G 燒錄設定分為三步。
 2. 按住 **BOOT** 按鈕。
 3. 按住 **BOOT** 按鈕 時按下並放開 **RESET** 按鈕。
 4. 放開 **BOOT** 按鈕。
-5. 牢固連接 FWDN USB Type-C 資料傳輸線。
-6. 狀態未自動更新時選取 **重新檢查**。
-7. 狀態變為已連接後選取 **開始燒錄**。
+5. 狀態未自動更新時選取 **重新檢查**。
+6. 狀態變為已連接後選取 **開始燒錄**。
 
 Windows 裝置管理員的通用序列匯流排控制器下，可能顯示類似 `Telechips TCCxxxx VTC USB Driver` 的名稱。
 
 ### 步驟 3：燒錄
+
+![TOPST Imager D3-G Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/TOPST%20Imager%20D3-G%20Flashing.png)
 
 官方映像檔分別顯示以下進度：
 
@@ -171,20 +179,27 @@ Windows 裝置管理員的通用序列匯流排控制器下，可能顯示類似
 
 AI-G 燒錄設定分為三步。
 
+### 準備：連接硬體
+
+1. 將**5V 5A電源供應器**連接至AI-G並供電。
+2. 使用**USB Type-C資料傳輸線**將開發板的FWDN USB Type-C連接埠連接至PC。
+3. 使用**Ethernet網路線**將AI-G直接連接至PC。
+
 ### 步驟 1：設定乙太網路
 
 ![AI-G 乙太網路介面卡與網路設定](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/TOPST%20Imager%20AI-G%20Ethernet%20Setup.png)
 
-1. 用乙太網路線直接連接電腦與 AI-G。
-2. 開啟 Windows 網路介面卡設定（按 `Win + R` 輸入 `ncpa.cpl`），開啟連接 AI-G 的有線介面卡之 IPv4 內容。
-3. 將 IP 位址設為 `192.168.0.8`、子網路遮罩設為 `255.255.255.0`（前綴長度 `24`）。除非網路管理員另有指示，否則閘道與 DNS 留空。
-4. 套用設定並返回 TOPST Imager。
-5. 選取該有線介面卡，必要時選取 **重新整理**；不要選取 Wi-Fi。
-6. 顯示 **PC網路設定完成** 後，選取 **下一步**。
+1. 開啟 Windows 網路介面卡設定（按 `Win + R` 輸入 `ncpa.cpl`），開啟連接 AI-G 的有線介面卡之 IPv4 內容。
+2. 將 IP 位址設為 `192.168.0.8`、子網路遮罩設為 `255.255.255.0`（前綴長度 `24`）。除非網路管理員另有指示，否則閘道與 DNS 留空。
+3. 套用設定並返回 TOPST Imager。
+4. 選取該有線介面卡，必要時選取 **重新整理**；不要選取 Wi-Fi。
+5. 顯示 **PC網路設定完成** 後，選取 **下一步**。
 
 TOPST Imager 僅檢查設定，不會變更或還原網路位址。使用 AI-G 後，如有需要，請自行還原原本的網路設定。
 
 ### 步驟 2：開機模式與 COM 連接埠
+
+![TOPST Imager AI-G Boot Mode and COM Port](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/TOPST%20Imager%20AI-G%20Boot%20Mode%20and%20COM%20Port.png)
 
 1. 按畫面開機模式動畫操作。
 2. 按住 **BOOT** 按鈕。
@@ -198,11 +213,18 @@ TOPST Imager 僅檢查設定，不會變更或還原網路位址。使用 AI-G �
 
 ### 步驟 3：燒錄
 
+![TOPST Imager AI-G Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/TOPST%20Imager%20AI-G%20Flashing.png)
+
 等待達到 100% 並出現 **完成** 畫面。
 
 ## 5. 在 Windows 上燒錄 VCP-G
 
 VCP-G 燒錄設定分為兩步。
+
+### 準備：連接硬體
+
+1. 將**12V 1A電源供應器**連接至VCP-G並供電。
+2. 使用**USB Type-C資料傳輸線**將開發板的FWDN USB Type-C連接埠連接至PC。
 
 ### 步驟 1：開機模式與 COM 連接埠
 
@@ -215,9 +237,13 @@ VCP-G 燒錄設定分為兩步。
 
 ### 步驟 2：燒錄
 
+![TOPST Imager VCP-G Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/TOPST%20Imager%20VCP-G%20Flashing.png)
+
 等待達到 100% 並出現 **完成** 畫面。
 
 ## 6. 在 Windows 上使用自訂映像檔
+
+### 6.1 選擇自訂映像
 
 **D3-G / AI-G (.fai)**
 
@@ -241,11 +267,23 @@ VCP-G 燒錄設定分為兩步。
 
 檔案已在本機，因此 **下載** 和 **解壓縮** 進度列會隱藏。對應開發板的驅動程式、網路、開機模式、COM 連接埠與燒錄步驟仍適用。
 
+### 6.2 燒錄
+
+**D3-G / AI-G (.fai)**
+
+![TOPST Imager Custom FAI Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/TOPST%20Imager%20Custom%20FAI%20Flashing.png)
+
+**VCP-G (.rom)**
+
+![TOPST Imager Custom ROM Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/TOPST%20Imager%20Custom%20ROM%20Flashing.png)
+
 ---
 
 # Linux
 
-## 1. Linux 需求
+## 1. 安裝 TOPST Imager
+
+### 1.1 系統需求
 
 請使用適用於受支援 Ubuntu/Debian 版本的 **64 位元 Intel/AMD PC（`x86_64` / `amd64`）** 套件。目前不支援 32 位元 x86 與 ARM。
 
@@ -261,7 +299,7 @@ VCP-G 燒錄設定分為兩步。
 
 請以一般使用者執行 TOPST Imager 與 FWDN。管理員權限僅用於安裝套件，以及需要時授予 AI-G/VCP-G 暫時序列裝置權限。
 
-## 2. 安裝並啟動 Linux 套件
+### 1.2 安裝
 
 下載適用於目前受支援 OS 的官方 `.deb`。**v0.9.0-b** 對應的 Debian 套件版本為 **`0.9.0~b`**，檔名為 `topst-imager_0.9.0~b_amd64.deb`。
 
@@ -280,47 +318,64 @@ topst-imager
 
 開發用 `.tar.gz` 不會自動安裝 Qt 執行階段與 D3-G udev 規則。本指南的使用者安裝步驟以 `.deb` 為準。
 
-## 3. 在 Linux 上選取映像檔
+## 2. 選取開發板、作業系統與版本
 
-開發板、作業系統、版本、自訂映像檔與 eMMC 警告畫面，與第 2 節和第 6 節的 Windows 畫面相同。
+### 2.1 選取開發板
 
-**選取開發板**
+![選取 TOPST 開發板](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/Linux/TOPST%20Imager%20Board%20Selection.png)
 
-![選取開發板](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/Linux/TOPST%20Imager%20Board%20Selection.png)
+1. 選取與手邊產品一致的開發板。
+2. 確認該列反白並顯示 **已選擇**，再選取 **下一步**。
 
-**選取作業系統**
+也可按兩下開發板繼續。選錯時選取 **返回** 返回重選。
 
-![選取作業系統](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/Linux/TOPST%20Imager%20OS%20Selection.png)
+### 2.2 選取作業系統
 
-**選取版本**
+![選取官方作業系統或自訂映像檔](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/Linux/TOPST%20Imager%20OS%20Selection.png)
 
-![選取版本](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/Linux/TOPST%20Imager%20Version%20Selection.png)
+1. 選取 TOPST 提供的作業系統。
+2. 使用電腦中的檔案時選取 **使用自訂映像**。
+3. 選取 **下一步** 或按兩下所選列。
 
-**確認清除資料**
+### 2.3 選取版本
 
-![確認清除資料](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/Linux/TOPST%20Imager%20eMMC%20Erase%20Warning.png)
+![選取映像檔版本](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/Linux/TOPST%20Imager%20Version%20Selection.png)
 
-**D3-G / AI-G (.fai)**
+1. 選取所需版本，檢查說明、發行日期、下載大小與解壓縮大小。
+2. 選取 **燒錄**。
 
-![D3-G / AI-G (.fai)](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/Linux/TOPST%20Imager%20Custom%20FAI%20Image.png)
+- **線上下載** 是從網際網路傳輸的壓縮檔大小。
+- **最低所需空間** 是解壓縮後預計所需的磁碟空間。
 
-**VCP-G (.rom)**
+除非專案要求特定版本，否則使用最新穩定版或建議版本。
 
-![VCP-G (.rom)](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/Linux/TOPST%20Imager%20Custom%20ROM%20Image.png)
+### 2.4 確認清除資料
 
-## 4. 在 Linux 上燒錄 D3-G
+![確認 eMMC 清除警告](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/Linux/TOPST%20Imager%20eMMC%20Erase%20Warning.png)
+
+1. 需要重新檢查開發板、映像檔或備份時，選取 **取消**。
+2. 只有瞭解所選開發板的 eMMC 資料可能被刪除後，才選取 **確認**。
+
+此時選取 **取消** 不會清除開發板。
+
+## 3. 在 Linux 上燒錄 D3-G
 
 不顯示 Windows VTC 驅動程式安裝步驟，因此 Linux 上分為兩步。
+
+### 準備：連接硬體
+
+登入 PC 的本機桌面，且僅連接一塊 D3-G。
+
+1. 將**5V 5A電源供應器**連接至D3-G並供電。
+2. 使用**USB Type-C資料傳輸線**將開發板的FWDN USB Type-C連接埠連接至PC。
 
 ### 步驟 1：開機模式與開發板偵測
 
 ![Linux 上的 D3-G 開機模式與開發板偵測](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/Linux/TOPST%20Imager%20D3-G%20Boot%20Mode.png)
 
-1. 登入 PC 的本機桌面，且僅連接一塊 D3-G。
-2. 按住 **BOOT**，按下並放開 **RESET**，然後放開 **BOOT**。
-3. 連接 FWDN USB Type-C 資料傳輸線。
-4. 必要時選取 **重新檢查**。
-5. 偵測到開發板且 **開始燒錄** 可用後，選取 **開始燒錄**。
+1. 按住 **BOOT**，按下並放開 **RESET**，然後放開 **BOOT**。
+2. 必要時選取 **重新檢查**。
+3. 偵測到開發板且 **開始燒錄** 可用後，選取 **開始燒錄**。
 
 `.deb` 會安裝 D3-G FWDN USB（`140e:b201`）的 udev 規則。每次 USB 連接時，OS 都會向目前作用中的本機桌面使用者授予讀寫權限，包括 FWDN 期間的 USB 重新辨識。**D3-G 沒有「授予暫時權限」按鈕。** 權限由桌面工作階段與 USB 連接管理，不使用應用程式層級的暫時序列 ACL。
 
@@ -328,13 +383,21 @@ topst-imager
 
 ### 步驟 2：燒錄
 
+![TOPST Imager D3-G Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/Linux/TOPST%20Imager%20D3-G%20Flashing.png)
+
 等待下載、解壓縮與燒錄完成。自訂 `.fai` 映像檔僅顯示燒錄進度。
 
 單一進度達到 100% 不一定表示所有 FWDN 作業已結束，請等待 **完成** 頁面。
 
-## 5. 在 Linux 上燒錄 AI-G
+## 4. 在 Linux 上燒錄 AI-G
 
 AI-G 燒錄設定分為三步。
+
+### 準備：連接硬體
+
+1. 將**5V 5A電源供應器**連接至AI-G並供電。
+2. 使用**USB Type-C資料傳輸線**將開發板的FWDN USB Type-C連接埠連接至PC。
+3. 使用**Ethernet網路線**將AI-G直接連接至PC。
 
 ### 步驟 1：設定乙太網路
 
@@ -354,6 +417,8 @@ Linux 乙太網路位址不會自動變更，請在網路設定中指定：
 
 ### 步驟 2：開機模式、COM 連接埠與暫時存取
 
+![TOPST Imager AI-G Boot Mode and COM Port](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/Linux/TOPST%20Imager%20AI-G%20Boot%20Mode%20and%20COM%20Port.png)
+
 1. 依動畫指示按住 **BOOT**，按下並放開 **RESET**，然後放開 **BOOT**。
 2. 選取 AI-G 連接埠，例如 `/dev/ttyUSB0` 或 `/dev/ttyACM0`。
 3. 若顯示 **授予暫時權限**，請選取並完成系統驗證。
@@ -365,11 +430,18 @@ Linux 乙太網路位址不會自動變更，請在網路設定中指定：
 
 ### 步驟 3：燒錄
 
+![TOPST Imager AI-G Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/Linux/TOPST%20Imager%20AI-G%20Flashing.png)
+
 等待 **完成** 畫面。
 
-## 6. 在 Linux 上燒錄 VCP-G
+## 5. 在 Linux 上燒錄 VCP-G
 
 與 Windows 一樣，燒錄設定分為兩步。
+
+### 準備：連接硬體
+
+1. 將**12V 1A電源供應器**連接至VCP-G並供電。
+2. 使用**USB Type-C資料傳輸線**將開發板的FWDN USB Type-C連接埠連接至PC。
 
 ### 步驟 1：開機模式、COM 連接埠與暫時存取
 
@@ -384,7 +456,49 @@ Linux 乙太網路位址不會自動變更，請在網路設定中指定：
 
 ### 步驟 2：燒錄
 
+![TOPST Imager VCP-G Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/Linux/TOPST%20Imager%20VCP-G%20Flashing.png)
+
 等待達到 100% 並出現 **完成** 畫面。自訂 `.rom` 映像檔僅顯示燒錄進度。
+
+## 6. 在 Linux 上使用自訂映像檔
+
+### 6.1 選擇自訂映像
+
+**D3-G / AI-G (.fai)**
+
+![為 D3-G 和 AI-G 選取自訂 FAI 映像檔](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/Linux/TOPST%20Imager%20Custom%20FAI%20Image.png)
+
+**VCP-G (.rom)**
+
+![為 VCP-G 選取自訂 ROM 映像檔](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/Linux/TOPST%20Imager%20Custom%20ROM%20Image.png)
+
+1. 先選取正確的開發板。
+2. 在作業系統畫面按一下 **使用自訂映像**。
+3. 選取 **下一步** 或按兩下 **使用自訂映像**。
+4. 將檔案拖入放置區域，或選取瀏覽按鈕。
+5. 檢查檔名後繼續。
+
+使用正確格式：
+
+- D3-G: `.fai`
+- AI-G: `.fai`
+- VCP-G: `.rom`
+
+檔案已在本機，因此 **下載** 和 **解壓縮** 進度列會隱藏。對應開發板的驅動程式、網路、開機模式、COM 連接埠與燒錄步驟仍適用。
+
+### 6.2 燒錄
+
+**D3-G / AI-G (.fai)**
+
+![TOPST Imager Custom FAI Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/Linux/TOPST%20Imager%20Custom%20FAI%20Flashing.png)
+
+**VCP-G (.rom)**
+
+![TOPST Imager Custom ROM Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/Linux/TOPST%20Imager%20Custom%20ROM%20Flashing.png)
+
+---
+
+# 疑難排解與參考
 
 ## 7. 下載、重試與暫存檔案
 

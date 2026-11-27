@@ -4,7 +4,7 @@
  [string]$LabelsPath = (Join-Path $PSScriptRoot 'topst-imager-ui-labels.json'),
  [string[]]$Locales = @('en','kr','jp','zh','zh-TW','th','de'),
  [string]$RawDirectory = '',
- [ValidateSet('Core','Additional','All')]
+ [ValidateSet('Core','Additional','EraseWarning','All')]
  [string]$CaptureSet = 'Core'
 )
 $ErrorActionPreference = 'Stop'
@@ -91,7 +91,7 @@ function Button($key) {
  $elements=$root.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition)
  foreach($element in $elements){
   $name=$element.Current.Name
-  if(($name -eq $text -or $name.StartsWith($text+' ')) -and $element.Current.BoundingRectangle.Width -gt 0){return $element}
+  if(($name -eq $text -or $name.StartsWith($text+' ')) -and $element.Current.ControlType -eq [Windows.Automation.ControlType]::Button -and -not $element.Current.IsOffscreen -and $element.Current.BoundingRectangle.Width -gt 0){return $element}
  }
  throw "Visible control not found: $key ($text)"
 }
@@ -141,6 +141,17 @@ try {
   [ImagerCaptureNative]::SetWindowPos($script:window,[IntPtr](-1),40,40,926,649,0x40)|Out-Null
   [ImagerCaptureNative]::SetForegroundWindow($script:window)|Out-Null
   Start-Sleep -Milliseconds 500
+  if($CaptureSet -eq 'EraseWarning') {
+   # Capture only section 2.4. Reject the dialog; never enter flashing setup.
+   Click 500 140
+   ClickButton 'next'
+   Click 500 130
+   ClickButton 'next'
+   Click 500 150
+   ClickButton 'write'
+   SaveScreen 'eMMC Erase Warning' @((ButtonBox 'cancel' 1),(ButtonBox 'confirm' 2))
+   ClickButton 'cancel'
+  }
   if($CaptureSet -in @('Core','All')) {
   ClickButton 'options'
   SaveScreen 'App Options' @((Box 290 210 330 42 1),(ButtonBox 'openUserGuide' 2),(ButtonBox 'askCommunity' 3),(ButtonBox 'save' 4))
@@ -154,7 +165,7 @@ try {
   Click 500 150
   SaveScreen 'Version Selection' @((Box 330 102 530 108 1),(ButtonBox 'write' 2))
   ClickButton 'write'
-  SaveScreen 'eMMC Erase Warning' @((Box 250 359 190 44 1),(Box 446 359 214 44 2))
+  SaveScreen 'eMMC Erase Warning' @((ButtonBox 'cancel' 1),(ButtonBox 'confirm' 2))
   Click 550 380
   SaveScreen 'D3-G Driver Installation' @((ButtonBox 'installDriver' 1),(ButtonBox 'driverComplete' 2))
   # This only advances the guide; never run the driver installer or flash button.

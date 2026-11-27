@@ -8,6 +8,8 @@ TOPST Imager ใช้ติดตั้งระบบปฏิบัติก�
 
 > **เกี่ยวกับภาพหน้าจอ:** กรอบแดงและวงกลมตัวเลขเพิ่มไว้เฉพาะในคู่มือนี้ ไม่มีใน TOPST Imager ภาพใช้ธีมสว่างของ Windows และ Linux ส่วนธีมมืดใช้ขั้นตอนเหมือนกัน
 
+> ค่าความคืบหน้าและชื่อพอร์ตในภาพตัวอย่างการแฟลชใช้เพื่อประกอบคำอธิบายเท่านั้น
+
 ## 1. คำศัพท์บนหน้าจอ
 
 | คำศัพท์ | ความหมาย |
@@ -131,6 +133,11 @@ TOPST Imager ใช้ติดตั้งระบบปฏิบัติก�
 
 การตั้งค่ามีสามขั้นตอน
 
+### เตรียม: เชื่อมต่อฮาร์ดแวร์
+
+1. เชื่อมต่อ**อะแดปเตอร์จ่ายไฟ 5V 5A** กับ D3-G แล้วจ่ายไฟให้บอร์ด
+2. เชื่อมต่อพอร์ต FWDN USB Type-C ของบอร์ดกับ PC ด้วย**สายข้อมูล USB Type-C**
+
 ### ขั้นที่ 1: ติดตั้งไดรเวอร์ VTC
 
 ![ติดตั้งไดรเวอร์ VTC สำหรับ D3-G](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/th/TOPST%20Imager%20D3-G%20Driver%20Installation.png)
@@ -151,13 +158,14 @@ TOPST Imager ใช้ติดตั้งระบบปฏิบัติก�
 2. กด ปุ่ม **BOOT** ค้างไว้
 3. ระหว่างกด ปุ่ม **BOOT** ให้กดแล้วปล่อย ปุ่ม **RESET**
 4. ปล่อย ปุ่ม **BOOT**
-5. ต่อสายข้อมูล FWDN USB Type-C ให้แน่น
-6. เลือก **ตรวจสอบอีกครั้ง** หากสถานะไม่อัปเดตอัตโนมัติ
-7. เมื่อสถานะเชื่อมต่อแล้ว เลือก **เริ่มการแฟลช**
+5. เลือก **ตรวจสอบอีกครั้ง** หากสถานะไม่อัปเดตอัตโนมัติ
+6. เมื่อสถานะเชื่อมต่อแล้ว เลือก **เริ่มการแฟลช**
 
 ตัวจัดการอุปกรณ์ Windows อาจแสดง D3-G ใต้ Universal Serial Bus controllers ด้วยชื่อคล้าย `Telechips TCCxxxx VTC USB Driver`
 
 ### ขั้นที่ 3: แฟลช
+
+![TOPST Imager D3-G Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/th/TOPST%20Imager%20D3-G%20Flashing.png)
 
 อิมเมจทางการแสดงความคืบหน้าแยกกันสำหรับ:
 
@@ -171,20 +179,27 @@ TOPST Imager ใช้ติดตั้งระบบปฏิบัติก�
 
 การตั้งค่ามีสามขั้นตอน
 
+### เตรียม: เชื่อมต่อฮาร์ดแวร์
+
+1. เชื่อมต่อ**อะแดปเตอร์จ่ายไฟ 5V 5A** กับ AI-G แล้วจ่ายไฟให้บอร์ด
+2. เชื่อมต่อพอร์ต FWDN USB Type-C ของบอร์ดกับ PC ด้วย**สายข้อมูล USB Type-C**
+3. เชื่อมต่อ AI-G กับ PC โดยตรงด้วย**สาย Ethernet**
+
 ### ขั้นที่ 1: ตั้งค่า Ethernet
 
 ![การตั้งค่าอะแดปเตอร์ Ethernet และเครือข่าย AI-G](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/th/TOPST%20Imager%20AI-G%20Ethernet%20Setup.png)
 
-1. ต่อ PC กับ AI-G โดยตรงด้วยสาย Ethernet
-2. เปิดการตั้งค่าอะแดปเตอร์เครือข่าย Windows (`Win + R` แล้วพิมพ์ `ncpa.cpl`) และเปิดคุณสมบัติ IPv4 ของอะแดปเตอร์แบบมีสายที่ต่อกับ AI-G
-3. ตั้ง IP เป็น `192.168.0.8` และ subnet mask เป็น `255.255.255.0` (prefix `24`) เว้น Gateway และ DNS ว่างไว้ เว้นแต่ผู้ดูแลเครือข่ายกำหนดเป็นอย่างอื่น
-4. ใช้การตั้งค่าและกลับไปที่ TOPST Imager
-5. เลือกอะแดปเตอร์มีสายดังกล่าว แล้วเลือก **รีเฟรช** หากจำเป็น ไม่เลือก Wi-Fi
-6. เมื่อแสดง **ตั้งค่าเครือข่าย PC เสร็จแล้ว** ให้เลือก **ถัดไป**
+1. เปิดการตั้งค่าอะแดปเตอร์เครือข่าย Windows (`Win + R` แล้วพิมพ์ `ncpa.cpl`) และเปิดคุณสมบัติ IPv4 ของอะแดปเตอร์แบบมีสายที่ต่อกับ AI-G
+2. ตั้ง IP เป็น `192.168.0.8` และ subnet mask เป็น `255.255.255.0` (prefix `24`) เว้น Gateway และ DNS ว่างไว้ เว้นแต่ผู้ดูแลเครือข่ายกำหนดเป็นอย่างอื่น
+3. ใช้การตั้งค่าและกลับไปที่ TOPST Imager
+4. เลือกอะแดปเตอร์มีสายดังกล่าว แล้วเลือก **รีเฟรช** หากจำเป็น ไม่เลือก Wi-Fi
+5. เมื่อแสดง **ตั้งค่าเครือข่าย PC เสร็จแล้ว** ให้เลือก **ถัดไป**
 
 TOPST Imager ตรวจสอบการตั้งค่าเท่านั้น ไม่เปลี่ยนหรือคืนค่าที่อยู่เครือข่าย หลังใช้ AI-G ให้คืนค่าการตั้งค่าเดิมด้วยตนเองหากจำเป็น
 
 ### ขั้นที่ 2: โหมดบูตและพอร์ต COM
+
+![TOPST Imager AI-G Boot Mode and COM Port](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/th/TOPST%20Imager%20AI-G%20Boot%20Mode%20and%20COM%20Port.png)
 
 1. ทำตามภาพเคลื่อนไหวโหมดบูต
 2. กด ปุ่ม **BOOT** ค้างไว้
@@ -198,11 +213,18 @@ TOPST Imager ตรวจสอบการตั้งค่าเท่าน�
 
 ### ขั้นที่ 3: แฟลช
 
+![TOPST Imager AI-G Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/th/TOPST%20Imager%20AI-G%20Flashing.png)
+
 รอจนถึง 100% และหน้าจอ **เสร็จสมบูรณ์** ปรากฏ
 
 ## 5. แฟลช VCP-G บน Windows
 
 การตั้งค่ามีสองขั้นตอน
+
+### เตรียม: เชื่อมต่อฮาร์ดแวร์
+
+1. เชื่อมต่อ**อะแดปเตอร์จ่ายไฟ 12V 1A** กับ VCP-G แล้วจ่ายไฟให้บอร์ด
+2. เชื่อมต่อพอร์ต FWDN USB Type-C ของบอร์ดกับ PC ด้วย**สายข้อมูล USB Type-C**
 
 ### ขั้นที่ 1: โหมดบูตและพอร์ต COM
 
@@ -215,9 +237,13 @@ TOPST Imager ตรวจสอบการตั้งค่าเท่าน�
 
 ### ขั้นที่ 2: แฟลช
 
+![TOPST Imager VCP-G Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/th/TOPST%20Imager%20VCP-G%20Flashing.png)
+
 รอจนถึง 100% และหน้าจอ **เสร็จสมบูรณ์** ปรากฏ
 
 ## 6. ใช้อิมเมจที่กำหนดเองบน Windows
+
+### 6.1 เลือกอิมเมจที่กำหนดเอง
 
 **D3-G / AI-G (.fai)**
 
@@ -241,11 +267,23 @@ TOPST Imager ตรวจสอบการตั้งค่าเท่าน�
 
 ไฟล์อยู่ในเครื่องแล้ว จึงซ่อนแถว **ดาวน์โหลด** และ **แตกไฟล์** ขั้นตอนไดรเวอร์ เครือข่าย โหมดบูต พอร์ต COM และแฟลชของแต่ละบอร์ดยังใช้เหมือนเดิม
 
+### 6.2 แฟลช
+
+**D3-G / AI-G (.fai)**
+
+![TOPST Imager Custom FAI Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/th/TOPST%20Imager%20Custom%20FAI%20Flashing.png)
+
+**VCP-G (.rom)**
+
+![TOPST Imager Custom ROM Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/th/TOPST%20Imager%20Custom%20ROM%20Flashing.png)
+
 ---
 
 # Linux
 
-## 1. ความต้องการ Linux
+## 1. ติดตั้ง TOPST Imager
+
+### 1.1 ความต้องการระบบ
 
 ใช้แพ็กเกจสำหรับ Ubuntu/Debian รุ่นที่รองรับบน **PC Intel/AMD แบบ 64 บิต (`x86_64` / `amd64`)** รุ่นปัจจุบันไม่รองรับ x86 แบบ 32 บิตหรือ ARM
 
@@ -261,7 +299,7 @@ TOPST Imager ตรวจสอบการตั้งค่าเท่าน�
 
 เปิด TOPST Imager และ FWDN ด้วยผู้ใช้ทั่วไป สิทธิ์ผู้ดูแลใช้เมื่อติดตั้งแพ็กเกจ หรือให้สิทธิ์อนุกรมชั่วคราวกับ AI-G/VCP-G เมื่อจำเป็น
 
-## 2. ติดตั้งและเปิดแพ็กเกจ Linux
+### 1.2 การติดตั้ง
 
 ดาวน์โหลด `.deb` ทางการสำหรับ OS รุ่นที่รองรับ สำหรับ **v0.9.0-b** เวอร์ชันแพ็กเกจ Debian คือ **`0.9.0~b`** และชื่อไฟล์คือ `topst-imager_0.9.0~b_amd64.deb`
 
@@ -280,47 +318,64 @@ topst-imager
 
 แพ็กเกจ `.tar.gz` สำหรับนักพัฒนาไม่ได้ติดตั้ง Qt runtime หรือกฎ udev ของ D3-G อัตโนมัติ ขั้นตอนผู้ใช้ในคู่มือนี้ใช้แพ็กเกจ `.deb`
 
-## 3. เลือกอิมเมจบน Linux
+## 2. เลือกบอร์ด ระบบปฏิบัติการ และเวอร์ชัน
 
-หน้าเลือกบอร์ด ระบบปฏิบัติการ เวอร์ชัน อิมเมจที่กำหนดเอง และคำเตือน eMMC ทำงานเหมือน Windows ในหัวข้อ 2 และ 6
+### 2.1 เลือกบอร์ด
 
-**เลือกบอร์ด**
+![เลือกบอร์ด TOPST](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/th/Linux/TOPST%20Imager%20Board%20Selection.png)
 
-![เลือกบอร์ด](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/th/Linux/TOPST%20Imager%20Board%20Selection.png)
+1. เลือกบอร์ดให้ตรงกับผลิตภัณฑ์ที่ใช้อยู่
+2. ตรวจสอบว่าแถวถูกเน้นและมีคำว่า **เลือกแล้ว** แล้วเลือก **ถัดไป**
 
-**เลือกระบบปฏิบัติการ**
+ดับเบิลคลิกบอร์ดเพื่อไปต่อได้ หากเลือกผิดให้ใช้ **ย้อนกลับ** แล้วเลือกใหม่
 
-![เลือกระบบปฏิบัติการ](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/th/Linux/TOPST%20Imager%20OS%20Selection.png)
+### 2.2 เลือกระบบปฏิบัติการ
 
-**เลือกเวอร์ชัน**
+![เลือกระบบปฏิบัติการทางการหรืออิมเมจที่กำหนดเอง](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/th/Linux/TOPST%20Imager%20OS%20Selection.png)
 
-![เลือกเวอร์ชัน](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/th/Linux/TOPST%20Imager%20Version%20Selection.png)
+1. เลือกระบบปฏิบัติการที่ TOPST ให้มา
+2. หากใช้ไฟล์ในคอมพิวเตอร์ เลือก **ใช้อิมเมจแบบกำหนดเอง**
+3. เลือก **ถัดไป** หรือดับเบิลคลิกแถวที่เลือก
 
-**ยืนยันการลบข้อมูล**
+### 2.3 เลือกเวอร์ชัน
 
-![ยืนยันการลบข้อมูล](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/th/Linux/TOPST%20Imager%20eMMC%20Erase%20Warning.png)
+![เลือกเวอร์ชันอิมเมจ](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/th/Linux/TOPST%20Imager%20Version%20Selection.png)
 
-**D3-G / AI-G (.fai)**
+1. เลือกเวอร์ชันที่ต้องการ ตรวจสอบคำอธิบาย วันที่เผยแพร่ ขนาดดาวน์โหลด และขนาดหลังแตกไฟล์
+2. เลือก **การแฟลช**
 
-![D3-G / AI-G (.fai)](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/th/Linux/TOPST%20Imager%20Custom%20FAI%20Image.png)
+- **ดาวน์โหลดออนไลน์** คือขนาดไฟล์บีบอัดที่รับจากอินเทอร์เน็ต
+- **พื้นที่ขั้นต่ำที่ต้องใช้** คือพื้นที่ดิสก์โดยประมาณหลังแตกไฟล์
 
-**VCP-G (.rom)**
+หากโครงการไม่ได้กำหนดรุ่นเฉพาะ ให้ใช้รุ่นเสถียรล่าสุดหรือรุ่นที่แนะนำ
 
-![VCP-G (.rom)](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/th/Linux/TOPST%20Imager%20Custom%20ROM%20Image.png)
+### 2.4 ยืนยันการลบข้อมูล
 
-## 4. แฟลช D3-G บน Linux
+![ยืนยันคำเตือนลบ eMMC](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/th/Linux/TOPST%20Imager%20eMMC%20Erase%20Warning.png)
+
+1. เลือก **ยกเลิก** หากต้องตรวจสอบบอร์ด อิมเมจ หรือข้อมูลสำรองอีกครั้ง
+2. เลือก **ยืนยัน** เฉพาะเมื่อเข้าใจว่าข้อมูล eMMC ของบอร์ดที่เลือกอาจถูกลบ
+
+การเลือก **ยกเลิก** ในขั้นนี้ไม่ลบข้อมูลบอร์ด
+
+## 3. แฟลช D3-G บน Linux
 
 มีสองขั้นตอนเพราะไม่มีหน้าติดตั้งไดรเวอร์ Windows VTC
+
+### เตรียม: เชื่อมต่อฮาร์ดแวร์
+
+เข้าสู่เดสก์ท็อปที่ PC และเชื่อมต่อ D3-G เพียงหนึ่งบอร์ด
+
+1. เชื่อมต่อ**อะแดปเตอร์จ่ายไฟ 5V 5A** กับ D3-G แล้วจ่ายไฟให้บอร์ด
+2. เชื่อมต่อพอร์ต FWDN USB Type-C ของบอร์ดกับ PC ด้วย**สายข้อมูล USB Type-C**
 
 ### ขั้นที่ 1: โหมดบูตและตรวจจับบอร์ด
 
 ![โหมดบูตและตรวจจับบอร์ด D3-G บน Linux](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/th/Linux/TOPST%20Imager%20D3-G%20Boot%20Mode.png)
 
-1. เข้าสู่เดสก์ท็อปที่ PC และเชื่อมต่อ D3-G เพียงหนึ่งบอร์ด
-2. กด **BOOT** ค้างไว้ กดแล้วปล่อย **RESET** จากนั้นปล่อย **BOOT**
-3. ต่อสายข้อมูล FWDN USB Type-C
-4. เลือก **ตรวจสอบอีกครั้ง** หากจำเป็น
-5. เมื่อตรวจพบบอร์ดและปุ่ม **เริ่มการแฟลช** ใช้งานได้ ให้เลือกปุ่มนั้น
+1. กด **BOOT** ค้างไว้ กดแล้วปล่อย **RESET** จากนั้นปล่อย **BOOT**
+2. เลือก **ตรวจสอบอีกครั้ง** หากจำเป็น
+3. เมื่อตรวจพบบอร์ดและปุ่ม **เริ่มการแฟลช** ใช้งานได้ ให้เลือกปุ่มนั้น
 
 `.deb` ติดตั้งกฎ udev สำหรับ D3-G FWDN USB (`140e:b201`) OS ให้สิทธิ์อ่านและเขียนแก่ผู้ใช้เดสก์ท็อปที่กำลังทำงานทุกครั้งที่ USB เชื่อมต่อ รวมถึงการตรวจพบ USB ใหม่ระหว่าง FWDN **D3-G ไม่มีปุ่มให้สิทธิ์ชั่วคราว** สิทธิ์จัดการตามเซสชันเดสก์ท็อปและการเชื่อมต่อ USB ไม่ใช่ ACL อนุกรมชั่วคราวของแอป
 
@@ -328,13 +383,21 @@ topst-imager
 
 ### ขั้นที่ 2: แฟลช
 
+![TOPST Imager D3-G Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/th/Linux/TOPST%20Imager%20D3-G%20Flashing.png)
+
 รอการดาวน์โหลด แตกไฟล์ และแฟลชเสร็จ อิมเมจ `.fai` ที่กำหนดเองแสดงเฉพาะการแฟลช
 
 ค่าใดค่าหนึ่งถึง 100% ไม่ได้หมายความว่าทุกขั้นตอนของ FWDN เสร็จแล้ว ให้รอหน้า **เสร็จสมบูรณ์**
 
-## 5. แฟลช AI-G บน Linux
+## 4. แฟลช AI-G บน Linux
 
 การตั้งค่ามีสามขั้นตอน
+
+### เตรียม: เชื่อมต่อฮาร์ดแวร์
+
+1. เชื่อมต่อ**อะแดปเตอร์จ่ายไฟ 5V 5A** กับ AI-G แล้วจ่ายไฟให้บอร์ด
+2. เชื่อมต่อพอร์ต FWDN USB Type-C ของบอร์ดกับ PC ด้วย**สายข้อมูล USB Type-C**
+3. เชื่อมต่อ AI-G กับ PC โดยตรงด้วย**สาย Ethernet**
 
 ### ขั้นที่ 1: ตั้งค่า Ethernet
 
@@ -354,6 +417,8 @@ topst-imager
 
 ### ขั้นที่ 2: โหมดบูต พอร์ต COM และสิทธิ์ชั่วคราว
 
+![TOPST Imager AI-G Boot Mode and COM Port](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/th/Linux/TOPST%20Imager%20AI-G%20Boot%20Mode%20and%20COM%20Port.png)
+
 1. ทำตามแอนิเมชัน กด **BOOT** ค้าง กดแล้วปล่อย **RESET** จากนั้นปล่อย **BOOT**
 2. เลือกพอร์ต AI-G เช่น `/dev/ttyUSB0` หรือ `/dev/ttyACM0`
 3. หากแสดง **ให้สิทธิ์ชั่วคราว** ให้เลือกและยืนยันในหน้าต่างของระบบ
@@ -365,11 +430,18 @@ topst-imager
 
 ### ขั้นที่ 3: แฟลช
 
+![TOPST Imager AI-G Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/th/Linux/TOPST%20Imager%20AI-G%20Flashing.png)
+
 รอหน้าจอ **เสร็จสมบูรณ์**
 
-## 6. แฟลช VCP-G บน Linux
+## 5. แฟลช VCP-G บน Linux
 
 มีสองขั้นตอนเช่นเดียวกับ Windows
+
+### เตรียม: เชื่อมต่อฮาร์ดแวร์
+
+1. เชื่อมต่อ**อะแดปเตอร์จ่ายไฟ 12V 1A** กับ VCP-G แล้วจ่ายไฟให้บอร์ด
+2. เชื่อมต่อพอร์ต FWDN USB Type-C ของบอร์ดกับ PC ด้วย**สายข้อมูล USB Type-C**
 
 ### ขั้นที่ 1: โหมดบูต พอร์ต COM และสิทธิ์ชั่วคราว
 
@@ -384,7 +456,49 @@ topst-imager
 
 ### ขั้นที่ 2: แฟลช
 
+![TOPST Imager VCP-G Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/th/Linux/TOPST%20Imager%20VCP-G%20Flashing.png)
+
 รอจนถึง 100% และหน้าจอ **เสร็จสมบูรณ์** อิมเมจ `.rom` ที่กำหนดเองแสดงเฉพาะการแฟลช
+
+## 6. ใช้อิมเมจที่กำหนดเองบน Linux
+
+### 6.1 เลือกอิมเมจที่กำหนดเอง
+
+**D3-G / AI-G (.fai)**
+
+![เลือกอิมเมจ FAI ที่กำหนดเองสำหรับ D3-G และ AI-G](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/th/Linux/TOPST%20Imager%20Custom%20FAI%20Image.png)
+
+**VCP-G (.rom)**
+
+![เลือกอิมเมจ ROM ที่กำหนดเองสำหรับ VCP-G](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/th/Linux/TOPST%20Imager%20Custom%20ROM%20Image.png)
+
+1. เลือกบอร์ดที่ถูกต้องก่อน
+2. คลิก **ใช้อิมเมจแบบกำหนดเอง** หนึ่งครั้งในหน้าระบบปฏิบัติการ
+3. เลือก **ถัดไป** หรือดับเบิลคลิก **ใช้อิมเมจแบบกำหนดเอง**
+4. ลากไฟล์ลงพื้นที่วาง หรือเลือกปุ่มเรียกดู
+5. ตรวจสอบชื่อไฟล์แล้วไปต่อ
+
+ใช้ชนิดไฟล์ที่ถูกต้อง:
+
+- D3-G: `.fai`
+- AI-G: `.fai`
+- VCP-G: `.rom`
+
+ไฟล์อยู่ในเครื่องแล้ว จึงซ่อนแถว **ดาวน์โหลด** และ **แตกไฟล์** ขั้นตอนไดรเวอร์ เครือข่าย โหมดบูต พอร์ต COM และแฟลชของแต่ละบอร์ดยังใช้เหมือนเดิม
+
+### 6.2 แฟลช
+
+**D3-G / AI-G (.fai)**
+
+![TOPST Imager Custom FAI Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/th/Linux/TOPST%20Imager%20Custom%20FAI%20Flashing.png)
+
+**VCP-G (.rom)**
+
+![TOPST Imager Custom ROM Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/th/Linux/TOPST%20Imager%20Custom%20ROM%20Flashing.png)
+
+---
+
+# การแก้ไขปัญหาและข้อมูลอ้างอิง
 
 ## 7. ดาวน์โหลด ลองใหม่ และไฟล์ชั่วคราว
 

@@ -8,6 +8,8 @@ TOPST Imager 用于在 TOPST 开发板上安装操作系统或固件。无需编
 
 > **关于截图：** 红框和带数字的圆圈仅为本指南添加，不会在 TOPST Imager 中显示。截图使用 Windows 和 Linux 的浅色主题；深色主题的操作方式相同。
 
+> 刷写示例画面中的进度值和端口名称仅用于说明。
+
 ## 1. 画面中的术语
 
 | 术语 | 简单说明 |
@@ -131,6 +133,11 @@ TOPST Imager 用于在 TOPST 开发板上安装操作系统或固件。无需编
 
 Windows 上的 D3-G 烧录设置分为三步。
 
+### 准备：连接硬件
+
+1. 将**5V 5A电源适配器**连接到D3-G并供电。
+2. 使用**USB Type-C数据线**将开发板的FWDN USB Type-C端口连接到PC。
+
 ### 第 1 步：安装 VTC 驱动
 
 ![安装 D3-G VTC 驱动](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/TOPST%20Imager%20D3-G%20Driver%20Installation.png)
@@ -151,13 +158,14 @@ Windows 上的 D3-G 烧录设置分为三步。
 2. 按住 **BOOT** 按钮。
 3. 按住 **BOOT** 按钮 时按下并松开 **RESET** 按钮。
 4. 松开 **BOOT** 按钮。
-5. 牢固连接 FWDN USB Type-C 数据线。
-6. 状态未自动刷新时选择 **重新检查**。
-7. 状态变为已连接后选择 **开始烧录**。
+5. 状态未自动刷新时选择 **重新检查**。
+6. 状态变为已连接后选择 **开始烧录**。
 
 Windows 设备管理器的通用串行总线控制器下，可能显示类似 `Telechips TCCxxxx VTC USB Driver` 的名称。
 
 ### 第 3 步：烧录
+
+![TOPST Imager D3-G Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/TOPST%20Imager%20D3-G%20Flashing.png)
 
 官方镜像分别显示以下进度：
 
@@ -171,20 +179,27 @@ Windows 设备管理器的通用串行总线控制器下，可能显示类似 `T
 
 AI-G 烧录设置分为三步。
 
+### 准备：连接硬件
+
+1. 将**5V 5A电源适配器**连接到AI-G并供电。
+2. 使用**USB Type-C数据线**将开发板的FWDN USB Type-C端口连接到PC。
+3. 使用**Ethernet网线**将AI-G直接连接到PC。
+
 ### 第 1 步：设置以太网
 
 ![AI-G 以太网适配器和网络设置](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/TOPST%20Imager%20AI-G%20Ethernet%20Setup.png)
 
-1. 用以太网线直接连接计算机和 AI-G。
-2. 打开 Windows 网络适配器设置（按 `Win + R` 输入 `ncpa.cpl`），打开连接 AI-G 的有线适配器的 IPv4 属性。
-3. 将 IP 地址设为 `192.168.0.8`，子网掩码设为 `255.255.255.0`（前缀长度 `24`）。除非网络管理员另有要求，否则网关和 DNS 留空。
-4. 应用设置并返回 TOPST Imager。
-5. 选择该有线以太网适配器，必要时选择 **刷新**，不要选择 Wi-Fi。
-6. 显示 **PC网络设置完成** 后选择 **下一步**。
+1. 打开 Windows 网络适配器设置（按 `Win + R` 输入 `ncpa.cpl`），打开连接 AI-G 的有线适配器的 IPv4 属性。
+2. 将 IP 地址设为 `192.168.0.8`，子网掩码设为 `255.255.255.0`（前缀长度 `24`）。除非网络管理员另有要求，否则网关和 DNS 留空。
+3. 应用设置并返回 TOPST Imager。
+4. 选择该有线以太网适配器，必要时选择 **刷新**，不要选择 Wi-Fi。
+5. 显示 **PC网络设置完成** 后选择 **下一步**。
 
 TOPST Imager 只检查配置，不会更改或恢复网络地址。使用 AI-G 后，如有需要，请自行恢复原来的网络设置。
 
 ### 第 2 步：启动模式与 COM 端口
+
+![TOPST Imager AI-G Boot Mode and COM Port](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/TOPST%20Imager%20AI-G%20Boot%20Mode%20and%20COM%20Port.png)
 
 1. 按屏幕启动模式动画操作。
 2. 按住 **BOOT** 按钮。
@@ -198,11 +213,18 @@ TOPST Imager 只检查配置，不会更改或恢复网络地址。使用 AI-G �
 
 ### 第 3 步：烧录
 
+![TOPST Imager AI-G Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/TOPST%20Imager%20AI-G%20Flashing.png)
+
 等待达到 100% 并出现 **完成** 画面。
 
 ## 5. 在 Windows 上烧录 VCP-G
 
 VCP-G 烧录设置分为两步。
+
+### 准备：连接硬件
+
+1. 将**12V 1A电源适配器**连接到VCP-G并供电。
+2. 使用**USB Type-C数据线**将开发板的FWDN USB Type-C端口连接到PC。
 
 ### 第 1 步：启动模式与 COM 端口
 
@@ -215,9 +237,13 @@ VCP-G 烧录设置分为两步。
 
 ### 第 2 步：烧录
 
+![TOPST Imager VCP-G Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/TOPST%20Imager%20VCP-G%20Flashing.png)
+
 等待达到 100% 并出现 **完成** 画面。
 
 ## 6. 在 Windows 上使用自定义镜像
+
+### 6.1 选择自定义镜像
 
 **D3-G / AI-G (.fai)**
 
@@ -241,11 +267,23 @@ VCP-G 烧录设置分为两步。
 
 文件已在本机，因此 **下载** 和 **解压** 进度行会隐藏。对应开发板的驱动、网络、启动模式、COM 端口和烧录步骤仍然适用。
 
+### 6.2 刷写
+
+**D3-G / AI-G (.fai)**
+
+![TOPST Imager Custom FAI Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/TOPST%20Imager%20Custom%20FAI%20Flashing.png)
+
+**VCP-G (.rom)**
+
+![TOPST Imager Custom ROM Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/TOPST%20Imager%20Custom%20ROM%20Flashing.png)
+
 ---
 
 # Linux
 
-## 1. Linux 要求
+## 1. 安装 TOPST Imager
+
+### 1.1 系统要求
 
 请使用适用于受支持 Ubuntu/Debian 版本的 **64 位 Intel/AMD PC（`x86_64` / `amd64`）** 软件包。当前不支持 32 位 x86 和 ARM。
 
@@ -261,7 +299,7 @@ VCP-G 烧录设置分为两步。
 
 请以普通用户运行 TOPST Imager 和 FWDN。管理员权限仅用于安装软件包，以及需要时为 AI-G/VCP-G 授予临时串口权限。
 
-## 2. 安装并启动 Linux 包
+### 1.2 安装
 
 下载适用于当前受支持 OS 的官方 `.deb`。**v0.9.0-b** 对应的 Debian 包版本为 **`0.9.0~b`**，文件名为 `topst-imager_0.9.0~b_amd64.deb`。
 
@@ -280,47 +318,64 @@ topst-imager
 
 开发用 `.tar.gz` 不会自动安装 Qt 运行时和 D3-G udev 规则。本指南的用户安装步骤以 `.deb` 为准。
 
-## 3. 在 Linux 上选择镜像
+## 2. 选择开发板、操作系统和版本
 
-开发板、操作系统、版本、自定义镜像和 eMMC 警告画面，与第 2 节和第 6 节的 Windows 画面相同。
+### 2.1 选择开发板
 
-**选择开发板**
+![选择 TOPST 开发板](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/Linux/TOPST%20Imager%20Board%20Selection.png)
 
-![选择开发板](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/Linux/TOPST%20Imager%20Board%20Selection.png)
+1. 选择与手中产品一致的开发板。
+2. 确认该行高亮并显示 **已选择**，然后选择 **下一步**。
 
-**选择操作系统**
+也可双击开发板继续。选错时选择 **返回** 返回重选。
 
-![选择操作系统](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/Linux/TOPST%20Imager%20OS%20Selection.png)
+### 2.2 选择操作系统
 
-**选择版本**
+![选择官方操作系统或自定义镜像](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/Linux/TOPST%20Imager%20OS%20Selection.png)
 
-![选择版本](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/Linux/TOPST%20Imager%20Version%20Selection.png)
+1. 选择 TOPST 提供的操作系统。
+2. 使用计算机中的文件时选择 **使用自定义镜像**。
+3. 选择 **下一步** 或双击所选行。
 
-**确认清除数据**
+### 2.3 选择版本
 
-![确认清除数据](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/Linux/TOPST%20Imager%20eMMC%20Erase%20Warning.png)
+![选择镜像版本](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/Linux/TOPST%20Imager%20Version%20Selection.png)
 
-**D3-G / AI-G (.fai)**
+1. 选择所需版本，检查说明、发布日期、下载大小和解压大小。
+2. 选择 **烧录**。
 
-![D3-G / AI-G (.fai)](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/Linux/TOPST%20Imager%20Custom%20FAI%20Image.png)
+- **在线下载** 是从互联网传输的压缩文件大小。
+- **最低所需空间** 是解压后预计所需的磁盘空间。
 
-**VCP-G (.rom)**
+除非项目要求特定版本，否则使用最新稳定版或推荐版本。
 
-![VCP-G (.rom)](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/Linux/TOPST%20Imager%20Custom%20ROM%20Image.png)
+### 2.4 确认清除数据
 
-## 4. 在 Linux 上烧录 D3-G
+![确认 eMMC 清除警告](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/Linux/TOPST%20Imager%20eMMC%20Erase%20Warning.png)
+
+1. 需要重新检查开发板、镜像或备份时，选择 **取消**。
+2. 只有理解所选开发板的 eMMC 数据可能被删除后，才选择 **确认**。
+
+此时选择 **取消** 不会清除开发板。
+
+## 3. 在 Linux 上烧录 D3-G
 
 不显示 Windows VTC 驱动安装步骤，因此 Linux 上分为两步。
+
+### 准备：连接硬件
+
+登录 PC 的本地桌面，并仅连接一块 D3-G。
+
+1. 将**5V 5A电源适配器**连接到D3-G并供电。
+2. 使用**USB Type-C数据线**将开发板的FWDN USB Type-C端口连接到PC。
 
 ### 第 1 步：启动模式与开发板检测
 
 ![Linux 上的 D3-G 启动模式与开发板检测](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/Linux/TOPST%20Imager%20D3-G%20Boot%20Mode.png)
 
-1. 登录 PC 的本地桌面，并仅连接一块 D3-G。
-2. 按住 **BOOT**，按下并松开 **RESET**，然后松开 **BOOT**。
-3. 连接 FWDN USB Type-C 数据线。
-4. 必要时选择 **重新检查**。
-5. 检测到开发板且 **开始烧录** 可用后，选择 **开始烧录**。
+1. 按住 **BOOT**，按下并松开 **RESET**，然后松开 **BOOT**。
+2. 必要时选择 **重新检查**。
+3. 检测到开发板且 **开始烧录** 可用后，选择 **开始烧录**。
 
 `.deb` 会安装 D3-G FWDN USB（`140e:b201`）的 udev 规则。每次 USB 连接时，OS 都会向当前活动的本地桌面用户授予读写权限，包括 FWDN 期间的 USB 重新枚举。**D3-G 没有“授予临时权限”按钮。** 权限由桌面会话和 USB 连接管理，不使用应用级临时串口 ACL。
 
@@ -328,13 +383,21 @@ topst-imager
 
 ### 第 2 步：烧录
 
+![TOPST Imager D3-G Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/Linux/TOPST%20Imager%20D3-G%20Flashing.png)
+
 等待下载、解压和烧录完成。自定义 `.fai` 镜像仅显示烧录进度。
 
 单个进度达到 100% 不一定表示所有 FWDN 操作已结束，请等待 **完成** 页面。
 
-## 5. 在 Linux 上烧录 AI-G
+## 4. 在 Linux 上烧录 AI-G
 
 AI-G 烧录设置分为三步。
+
+### 准备：连接硬件
+
+1. 将**5V 5A电源适配器**连接到AI-G并供电。
+2. 使用**USB Type-C数据线**将开发板的FWDN USB Type-C端口连接到PC。
+3. 使用**Ethernet网线**将AI-G直接连接到PC。
 
 ### 第 1 步：设置以太网
 
@@ -354,6 +417,8 @@ Linux 以太网地址不会自动更改，请在网络设置中配置：
 
 ### 第 2 步：启动模式、COM 端口和临时访问
 
+![TOPST Imager AI-G Boot Mode and COM Port](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/Linux/TOPST%20Imager%20AI-G%20Boot%20Mode%20and%20COM%20Port.png)
+
 1. 按动画指示按住 **BOOT**，按下并松开 **RESET**，然后松开 **BOOT**。
 2. 选择 AI-G 端口，例如 `/dev/ttyUSB0` 或 `/dev/ttyACM0`。
 3. 若显示 **授予临时权限**，选择它并完成系统认证。
@@ -365,11 +430,18 @@ Linux 以太网地址不会自动更改，请在网络设置中配置：
 
 ### 第 3 步：烧录
 
+![TOPST Imager AI-G Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/Linux/TOPST%20Imager%20AI-G%20Flashing.png)
+
 等待 **完成** 画面。
 
-## 6. 在 Linux 上烧录 VCP-G
+## 5. 在 Linux 上烧录 VCP-G
 
 与 Windows 一样，烧录设置分为两步。
+
+### 准备：连接硬件
+
+1. 将**12V 1A电源适配器**连接到VCP-G并供电。
+2. 使用**USB Type-C数据线**将开发板的FWDN USB Type-C端口连接到PC。
 
 ### 第 1 步：启动模式、COM 端口和临时访问
 
@@ -384,7 +456,49 @@ Linux 以太网地址不会自动更改，请在网络设置中配置：
 
 ### 第 2 步：烧录
 
+![TOPST Imager VCP-G Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/Linux/TOPST%20Imager%20VCP-G%20Flashing.png)
+
 等待达到 100% 并出现 **完成** 画面。自定义 `.rom` 镜像仅显示烧录进度。
+
+## 6. 在 Linux 上使用自定义镜像
+
+### 6.1 选择自定义镜像
+
+**D3-G / AI-G (.fai)**
+
+![为 D3-G 和 AI-G 选择自定义 FAI 镜像](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/Linux/TOPST%20Imager%20Custom%20FAI%20Image.png)
+
+**VCP-G (.rom)**
+
+![为 VCP-G 选择自定义 ROM 镜像](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/Linux/TOPST%20Imager%20Custom%20ROM%20Image.png)
+
+1. 先选择正确的开发板。
+2. 在操作系统画面单击 **使用自定义镜像**。
+3. 选择 **下一步** 或双击 **使用自定义镜像**。
+4. 将文件拖入放置区域，或选择浏览按钮。
+5. 检查文件名后继续。
+
+使用正确格式：
+
+- D3-G: `.fai`
+- AI-G: `.fai`
+- VCP-G: `.rom`
+
+文件已在本机，因此 **下载** 和 **解压** 进度行会隐藏。对应开发板的驱动、网络、启动模式、COM 端口和烧录步骤仍然适用。
+
+### 6.2 刷写
+
+**D3-G / AI-G (.fai)**
+
+![TOPST Imager Custom FAI Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/Linux/TOPST%20Imager%20Custom%20FAI%20Flashing.png)
+
+**VCP-G (.rom)**
+
+![TOPST Imager Custom ROM Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/Linux/TOPST%20Imager%20Custom%20ROM%20Flashing.png)
+
+---
+
+# 故障排除与参考
 
 ## 7. 下载、重试和临时文件
 

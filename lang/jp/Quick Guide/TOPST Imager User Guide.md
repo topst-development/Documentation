@@ -8,6 +8,8 @@ TOPST Imager は TOPST ボードに OS やファームウェアをインスト�
 
 > **スクリーンショットについて:** 赤枠と番号付きの丸は、このガイド専用の注釈です。TOPST Imager には表示されません。画像は Windows と Linux のライトテーマです。ダークテーマでも操作は同じです。
 
+> フラッシング画面の進捗率とポート名は説明用の例です。
+
 ## 1. 画面に表示される用語
 
 | 用語 | 簡単な意味 |
@@ -131,6 +133,11 @@ TOPST Imager は TOPST ボードに OS やファームウェアをインスト�
 
 Windows の D3-G 書き込み設定は 3 ステップです。
 
+### 準備：ハードウェアの接続
+
+1. D3-Gに**5V 5Aの電源アダプター**を接続し、電源を供給します。
+2. ボードのFWDN USB Type-CポートとPCを**USB Type-Cデータケーブル**で接続します。
+
 ### ステップ 1: VTC ドライバーのインストール
 
 ![D3-G VTC ドライバーのインストール](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/TOPST%20Imager%20D3-G%20Driver%20Installation.png)
@@ -151,13 +158,14 @@ Windows の D3-G 書き込み設定は 3 ステップです。
 2. **BOOT** ボタンを押し続けます。
 3. **BOOT** ボタンを押したまま **RESET** ボタンを押して離します。
 4. **BOOT** ボタンを離します。
-5. FWDN USB Type-C データケーブルを確実に接続します。
-6. 状態が自動更新されない場合は **再確認** を選択します。
-7. 接続済みになったら **フラッシング開始** を選択します。
+5. 状態が自動更新されない場合は **再確認** を選択します。
+6. 接続済みになったら **フラッシング開始** を選択します。
 
 Windows デバイスマネージャーの USB コントローラー配下に `Telechips TCCxxxx VTC USB Driver` のような名前で表示される場合があります。
 
 ### ステップ 3: 書き込み
+
+![TOPST Imager D3-G Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/TOPST%20Imager%20D3-G%20Flashing.png)
 
 公式イメージでは次の進捗が個別に表示されます。
 
@@ -171,20 +179,27 @@ Windows デバイスマネージャーの USB コントローラー配下に `Te
 
 AI-G の書き込み設定は 3 ステップです。
 
+### 準備：ハードウェアの接続
+
+1. AI-Gに**5V 5Aの電源アダプター**を接続し、電源を供給します。
+2. ボードのFWDN USB Type-CポートとPCを**USB Type-Cデータケーブル**で接続します。
+3. AI-GとPCを**Ethernetケーブル**で直接接続します。
+
 ### ステップ 1: Ethernet の設定
 
 ![AI-G の Ethernet アダプターとネットワーク設定](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/TOPST%20Imager%20AI-G%20Ethernet%20Setup.png)
 
-1. PC と AI-G を Ethernet ケーブルで直接接続します。
-2. Windows のネットワークアダプター設定（`Win + R` で `ncpa.cpl` を入力）を開き、AI-G に接続した有線アダプターの IPv4 プロパティを開きます。
-3. IP アドレスを `192.168.0.8`、サブネットマスクを `255.255.255.0`（プレフィックス `24`）に設定します。管理者から指定がなければゲートウェイと DNS は空欄にします。
-4. 設定を適用し、TOPST Imager に戻ります。
-5. 対象の有線アダプターを選択し、必要に応じて **更新** を選択します。Wi-Fi は選択しません。
-6. **PCネットワーク設定完了** と表示されたら **次へ** を選択します。
+1. Windows のネットワークアダプター設定（`Win + R` で `ncpa.cpl` を入力）を開き、AI-G に接続した有線アダプターの IPv4 プロパティを開きます。
+2. IP アドレスを `192.168.0.8`、サブネットマスクを `255.255.255.0`（プレフィックス `24`）に設定します。管理者から指定がなければゲートウェイと DNS は空欄にします。
+3. 設定を適用し、TOPST Imager に戻ります。
+4. 対象の有線アダプターを選択し、必要に応じて **更新** を選択します。Wi-Fi は選択しません。
+5. **PCネットワーク設定完了** と表示されたら **次へ** を選択します。
 
 TOPST Imager は設定を確認するだけで、IP アドレスの変更や復元は行いません。AI-G の使用後、必要に応じて元のネットワーク設定に手動で戻してください。
 
 ### ステップ 2: ブートモードと COM ポート
+
+![TOPST Imager AI-G Boot Mode and COM Port](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/TOPST%20Imager%20AI-G%20Boot%20Mode%20and%20COM%20Port.png)
 
 1. 画面のブートモードアニメーションに従います。
 2. **BOOT** ボタンを押し続けます。
@@ -198,11 +213,18 @@ TOPST Imager は設定を確認するだけで、IP アドレスの変更や復�
 
 ### ステップ 3: 書き込み
 
+![TOPST Imager AI-G Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/TOPST%20Imager%20AI-G%20Flashing.png)
+
 100% になり **完了** 画面が出るまで待ちます。
 
 ## 5. Windows で VCP-G に書き込む
 
 VCP-G の書き込み設定は 2 ステップです。
+
+### 準備：ハードウェアの接続
+
+1. VCP-Gに**12V 1Aの電源アダプター**を接続し、電源を供給します。
+2. ボードのFWDN USB Type-CポートとPCを**USB Type-Cデータケーブル**で接続します。
 
 ### ステップ 1: ブートモードと COM ポート
 
@@ -215,9 +237,13 @@ VCP-G の書き込み設定は 2 ステップです。
 
 ### ステップ 2: 書き込み
 
+![TOPST Imager VCP-G Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/TOPST%20Imager%20VCP-G%20Flashing.png)
+
 100% になり **完了** 画面が出るまで待ちます。
 
 ## 6. Windows でカスタムイメージを使う
+
+### 6.1 カスタムイメージの選択
 
 **D3-G / AI-G (.fai)**
 
@@ -241,11 +267,23 @@ VCP-G の書き込み設定は 2 ステップです。
 
 ローカルファイルなので **ダウンロード** と **展開** の進捗行は非表示です。ボード別のドライバー、ネットワーク、ブートモード、COM ポート、書き込み手順は同じです。
 
+### 6.2 フラッシング
+
+**D3-G / AI-G (.fai)**
+
+![TOPST Imager Custom FAI Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/TOPST%20Imager%20Custom%20FAI%20Flashing.png)
+
+**VCP-G (.rom)**
+
+![TOPST Imager Custom ROM Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/TOPST%20Imager%20Custom%20ROM%20Flashing.png)
+
 ---
 
 # Linux
 
-## 1. Linux の要件
+## 1. TOPST Imager のインストール
+
+### 1.1 必要な環境
 
 対応する Ubuntu/Debian バージョンの **64 ビット Intel/AMD PC（`x86_64` / `amd64`）**用パッケージを使用してください。32 ビット x86 と ARM は非対応です。
 
@@ -261,7 +299,7 @@ PC のローカル GUI デスクトップにログインしてください。D3-
 
 アプリと FWDN は通常のユーザーとして実行します。管理者権限はパッケージのインストールと、必要な場合の AI-G/VCP-G 一時シリアルアクセスに使用します。
 
-## 2. Linux パッケージのインストールと起動
+### 1.2 インストール
 
 利用する OS に対応した公式 `.deb` をダウンロードします。**v0.9.0-b** の Debian バージョンは **`0.9.0~b`**、ファイル名は `topst-imager_0.9.0~b_amd64.deb` です。
 
@@ -280,47 +318,64 @@ topst-imager
 
 開発者向け `.tar.gz` は Qt ランタイムと D3-G udev ルールを自動インストールしません。このガイドでは `.deb` を使用します。
 
-## 3. Linux でのイメージ選択
+## 2. ボード、OS、バージョンの選択
 
-ボード、OS、バージョン、カスタムイメージ、eMMC 警告は、第 2 節と第 6 節の Windows 画面と同様に動作します。
+### 2.1 ボードの選択
 
-**ボードの選択**
+![TOPST ボードの選択](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/Linux/TOPST%20Imager%20Board%20Selection.png)
 
-![ボードの選択](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/Linux/TOPST%20Imager%20Board%20Selection.png)
+1. 手元の製品と一致するボードを選択します。
+2. 行が強調表示され **選択済み** と表示されていることを確認し、**次へ** を選択します。
 
-**OS の選択**
+ダブルクリックでも進めます。間違えたら **戻る** で戻って選び直してください。
 
-![OS の選択](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/Linux/TOPST%20Imager%20OS%20Selection.png)
+### 2.2 OS の選択
 
-**バージョンの選択**
+![公式 OS またはカスタムイメージの選択](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/Linux/TOPST%20Imager%20OS%20Selection.png)
 
-![バージョンの選択](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/Linux/TOPST%20Imager%20Version%20Selection.png)
+1. TOPST が提供する OS を選択します。
+2. コンピューター上のファイルを使う場合は **カスタムイメージを使用** を選択します。
+3. **次へ** を選択するか、選択した行をダブルクリックします。
 
-**データ消去の確認**
+### 2.3 バージョンの選択
 
-![データ消去の確認](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/Linux/TOPST%20Imager%20eMMC%20Erase%20Warning.png)
+![イメージのバージョンの選択](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/Linux/TOPST%20Imager%20Version%20Selection.png)
 
-**D3-G / AI-G (.fai)**
+1. 必要なバージョンを選び、説明、リリース日、ダウンロードサイズ、展開後サイズを確認します。
+2. **フラッシング** を選択します。
 
-![D3-G / AI-G (.fai)](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/Linux/TOPST%20Imager%20Custom%20FAI%20Image.png)
+- **ダウンロード** はインターネットから取得する圧縮ファイルのサイズです。
+- **必要な最小空き容量** は展開後に必要なディスク容量の目安です。
 
-**VCP-G (.rom)**
+プロジェクトで特定の版が必要な場合を除き、最新の安定版または推奨版を使用してください。
 
-![VCP-G (.rom)](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/Linux/TOPST%20Imager%20Custom%20ROM%20Image.png)
+### 2.4 データ消去の確認
 
-## 4. Linux で D3-G に書き込む
+![eMMC 消去警告の確認](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/Linux/TOPST%20Imager%20eMMC%20Erase%20Warning.png)
+
+1. ボード、イメージ、バックアップを再確認する場合は **キャンセル** を選択します。
+2. 選択したボードの eMMC データが消去される可能性を理解した場合のみ **確認** を選択します。
+
+この時点の **キャンセル** ではボードは消去されません。
+
+## 3. Linux で D3-G に書き込む
 
 Windows VTC ドライバー画面がないため、設定は 2 ステップです。
+
+### 準備：ハードウェアの接続
+
+PC のローカルデスクトップにログインし、D3-G を 1 台だけ接続します。
+
+1. D3-Gに**5V 5Aの電源アダプター**を接続し、電源を供給します。
+2. ボードのFWDN USB Type-CポートとPCを**USB Type-Cデータケーブル**で接続します。
 
 ### ステップ 1: ブートモードとボード検出
 
 ![Linux の D3-G ブートモードとボード検出](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/Linux/TOPST%20Imager%20D3-G%20Boot%20Mode.png)
 
-1. PC のローカルデスクトップにログインし、D3-G を 1 台だけ接続します。
-2. **BOOT** を押したまま **RESET** を押して離し、その後 **BOOT** を離します。
-3. FWDN USB Type-C データケーブルを接続します。
-4. 必要なら **再確認** を選択します。
-5. ボードが検出され、**フラッシング開始** が有効になったら選択します。
+1. **BOOT** を押したまま **RESET** を押して離し、その後 **BOOT** を離します。
+2. 必要なら **再確認** を選択します。
+3. ボードが検出され、**フラッシング開始** が有効になったら選択します。
 
 `.deb` は D3-G FWDN USB（`140e:b201`）用の udev ルールをインストールします。OS は FWDN 中の USB 再認識も含め、接続のたびにアクティブなローカルデスクトップユーザーへ読み書き権限を付与します。**D3-G に一時アクセス権設定ボタンはありません。** 権限はアプリの一時シリアル ACL ではなく、デスクトップセッションと USB 接続により管理されます。
 
@@ -328,13 +383,21 @@ Windows VTC ドライバー画面がないため、設定は 2 ステップで�
 
 ### ステップ 2: 書き込み
 
+![TOPST Imager D3-G Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/Linux/TOPST%20Imager%20D3-G%20Flashing.png)
+
 ダウンロード、展開、書き込みの完了を待ちます。カスタム `.fai` では書き込み進捗のみ表示します。
 
 個別の進捗が 100% でも全 FWDN 処理が終わったとは限りません。**完了** 画面まで待ってください。
 
-## 5. Linux で AI-G に書き込む
+## 4. Linux で AI-G に書き込む
 
 設定は 3 ステップです。
+
+### 準備：ハードウェアの接続
+
+1. AI-Gに**5V 5Aの電源アダプター**を接続し、電源を供給します。
+2. ボードのFWDN USB Type-CポートとPCを**USB Type-Cデータケーブル**で接続します。
+3. AI-GとPCを**Ethernetケーブル**で直接接続します。
 
 ### ステップ 1: Ethernet の設定
 
@@ -354,6 +417,8 @@ TOPST Imager に戻り、AI-G に接続した有線アダプターを選択し�
 
 ### ステップ 2: ブートモード、COM ポート、一時アクセス
 
+![TOPST Imager AI-G Boot Mode and COM Port](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/Linux/TOPST%20Imager%20AI-G%20Boot%20Mode%20and%20COM%20Port.png)
+
 1. アニメーションに従い、**BOOT** を押したまま **RESET** を押して離し、**BOOT** を離します。
 2. `/dev/ttyUSB0` や `/dev/ttyACM0` などの AI-G ポートを選択します。
 3. **一時アクセスを許可** が表示された場合に選択し、システム認証を承認します。
@@ -365,11 +430,18 @@ TOPST Imager に戻り、AI-G に接続した有線アダプターを選択し�
 
 ### ステップ 3: 書き込み
 
+![TOPST Imager AI-G Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/Linux/TOPST%20Imager%20AI-G%20Flashing.png)
+
 **完了** 画面を待ちます。
 
-## 6. Linux で VCP-G に書き込む
+## 5. Linux で VCP-G に書き込む
 
 Windows と同様、設定は 2 ステップです。
+
+### 準備：ハードウェアの接続
+
+1. VCP-Gに**12V 1Aの電源アダプター**を接続し、電源を供給します。
+2. ボードのFWDN USB Type-CポートとPCを**USB Type-Cデータケーブル**で接続します。
 
 ### ステップ 1: ブートモード、COM ポート、一時アクセス
 
@@ -384,7 +456,49 @@ AI-G と同様、現在のユーザーと選択したシリアル機器だけに
 
 ### ステップ 2: 書き込み
 
+![TOPST Imager VCP-G Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/Linux/TOPST%20Imager%20VCP-G%20Flashing.png)
+
 100% になり **完了** 画面が出るまで待ちます。カスタム `.rom` は書き込み進捗のみ表示します。
+
+## 6. Linux でカスタムイメージを使う
+
+### 6.1 カスタムイメージの選択
+
+**D3-G / AI-G (.fai)**
+
+![D3-G と AI-G 用のカスタム FAI イメージ選択](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/Linux/TOPST%20Imager%20Custom%20FAI%20Image.png)
+
+**VCP-G (.rom)**
+
+![VCP-G 用のカスタム ROM イメージ選択](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/Linux/TOPST%20Imager%20Custom%20ROM%20Image.png)
+
+1. 正しいボードを先に選択します。
+2. OS 画面で **カスタムイメージを使用** を一度クリックします。
+3. **次へ** を選択するか **カスタムイメージを使用** をダブルクリックします。
+4. ドロップ領域にファイルをドラッグするか参照ボタンを選択します。
+5. ファイル名を確認して進みます。
+
+正しい形式を使用してください。
+
+- D3-G: `.fai`
+- AI-G: `.fai`
+- VCP-G: `.rom`
+
+ローカルファイルなので **ダウンロード** と **展開** の進捗行は非表示です。ボード別のドライバー、ネットワーク、ブートモード、COM ポート、書き込み手順は同じです。
+
+### 6.2 フラッシング
+
+**D3-G / AI-G (.fai)**
+
+![TOPST Imager Custom FAI Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/Linux/TOPST%20Imager%20Custom%20FAI%20Flashing.png)
+
+**VCP-G (.rom)**
+
+![TOPST Imager Custom ROM Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/Linux/TOPST%20Imager%20Custom%20ROM%20Flashing.png)
+
+---
+
+# トラブルシューティングと参考情報
 
 ## 7. ダウンロード、再試行、一時ファイル
 
