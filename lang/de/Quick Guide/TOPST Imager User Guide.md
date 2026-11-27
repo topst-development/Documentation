@@ -1,5 +1,7 @@
 # TOPST Imager Benutzerhandbuch
 
+> **Version:** Dieses Handbuch beschreibt TOPST Imager **v0.9.0-b (Beta)**.
+
 TOPST Imager installiert ein Betriebssystem oder eine Firmware auf einem TOPST-Board. Programmier- oder Elektronikkenntnisse sind nicht erforderlich. Lassen Sie diese Anleitung geöffnet und folgen Sie einem Bildschirm nach dem anderen.
 
 > **Wichtig:** Beim Flashen können alle Daten im eMMC des Boards gelöscht werden. Sichern Sie vor dem Start alle benötigten Dateien.
@@ -70,15 +72,20 @@ Unterstützt werden Koreanisch, Englisch, Japanisch, vereinfachtes und tradition
 
 ### 1.2 Installation
 
-Der Installer unterstützt Koreanisch und Englisch. **Install** und **Launch TOPST Imager now** unten entsprechen dem englischen Installer.
+1. Laden Sie den offiziellen Windows-Installer **TOPST Imager.exe** herunter.
+2. Doppelklicken Sie auf die Datei.
+3. Prüfen Sie auf der Begrüßungsseite den Namen und die Version und wählen Sie **Next**.
+4. Wählen Sie den Installationsordner und die gewünschte Desktopverknüpfung.
+5. Wählen Sie **Install**.
+6. Wählen Sie auf der letzten Seite **Launch TOPST Imager now**, um die Anwendung zu starten.
 
-1. Laden Sie den offiziellen Windows-Installer für TOPST Imager herunter.
-2. Doppelklicken Sie darauf.
-3. Lesen und akzeptieren Sie die Lizenzvereinbarung.
-4. Wählen Sie **Install**.
-5. Wählen Sie nach Abschluss **Launch TOPST Imager now**.
+Standardinstallationspfad:
 
-Beim Start von TOPST Imager oder des VTC-Installers kann Windows Administratorrechte anfordern. Prüfen Sie vor **Ja**, ob die Datei aus der offiziellen TOPST-Distribution stammt.
+```text
+%LOCALAPPDATA%\Programs\TOPST Imager
+```
+
+Der Installer unterstützt Koreanisch und Englisch; die obigen Schaltflächen entsprechen der englischen Version. Installer und Anwendung laufen mit normalen Benutzerrechten. TOPST Imager fordert beim Installieren des D3-G-VTC-Treibers eine Windows-Administratorbestätigung an. Wird eine vorhandene Installation erkannt, folgen Sie den Anweisungen zum Schließen der Anwendung und zur Neuinstallation.
 
 ## 2. Board, Betriebssystem und Version auswählen
 
@@ -168,12 +175,14 @@ Die Einrichtung besteht aus drei Schritten.
 
 ![Ethernet-Adapter und Netzwerkeinrichtung für AI-G](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/de/TOPST%20Imager%20AI-G%20Ethernet%20Setup.png)
 
-1. Verbinden Sie Computer und AI-G direkt per Ethernet-Kabel.
-2. Wählen Sie den angeschlossenen kabelgebundenen Adapter, nicht WLAN.
-3. Erlauben Sie auf Aufforderung die temporäre Adresse `192.168.0.8/24`.
-4. Fahren Sie fort, wenn das Netzwerk bereit ist.
+1. Verbinden Sie PC und AI-G direkt per Ethernet-Kabel.
+2. Öffnen Sie die Windows-Netzwerkadaptereinstellungen (`Win + R`, dann `ncpa.cpl`) und die IPv4-Eigenschaften des mit AI-G verbundenen kabelgebundenen Adapters.
+3. Stellen Sie die IP-Adresse `192.168.0.8` und die Subnetzmaske `255.255.255.0` (Präfix `24`) ein. Lassen Sie Gateway und DNS leer, sofern Ihre Netzwerkverwaltung nichts anderes vorgibt.
+4. Übernehmen Sie die Einstellungen und kehren Sie zu TOPST Imager zurück.
+5. Wählen Sie diesen kabelgebundenen Adapter und bei Bedarf **Aktualisieren**. Wählen Sie kein WLAN.
+6. Sobald **PC-Netzwerkeinrichtung abgeschlossen** erscheint, wählen Sie **Weiter**.
 
-Nach Abschluss oder Abbruch stellt TOPST Imager die vorübergehend geänderten Windows-Netzwerkeinstellungen wieder her.
+TOPST Imager prüft die Einstellungen, ändert sie aber nicht und stellt sie auch nicht wieder her. Stellen Sie nach der Nutzung von AI-G bei Bedarf Ihre vorherigen Netzwerkeinstellungen selbst wieder her.
 
 ### Schritt 2: Bootmodus und COM-Port
 
@@ -199,13 +208,10 @@ Die Einrichtung besteht aus zwei Schritten.
 
 ![Bootmodus und COM-Port-Auswahl für VCP-G](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/de/TOPST%20Imager%20VCP-G%20Boot%20Mode%20and%20COM%20Port.png)
 
-Bootmodus-Anleitung und Portauswahl stehen auf derselben Seite.
-
-1. Versetzen Sie VCP-G anhand der Animation in den Firmware Download Mode.
-2. Drücken Sie die **RESET**-Taste und lassen Sie die **RESET**-Taste los, wenn die Anleitung dies vorgibt.
-3. Wählen Sie den VCP-G-COM-Port.
-4. Prüfen Sie Stromversorgung und FWDN-USB-Type-C-Datenkabel erneut.
-5. Fahren Sie mit dem Flashen fort.
+1. Folgen Sie der Animation: **FWDN** halten, **RESET** drücken und loslassen, dann **FWDN** loslassen.
+2. Wählen Sie den COM-Port des VCP-G.
+3. Prüfen Sie Stromversorgung und FWDN-USB-Type-C-Datenkabel erneut.
+4. Wählen Sie nach Auswahl des richtigen Ports **Flashen starten**.
 
 ### Schritt 2: Flashen
 
@@ -241,44 +247,38 @@ Da die Datei lokal vorliegt, sind **Download** und **Entpacken** ausgeblendet. D
 
 ## 1. Linux-Voraussetzungen
 
-Die aktuelle Distribution unterstützt **x86_64 Linux**. Windows-FWDN-`.exe`-Dateien lassen sich nicht verwenden.
+Verwenden Sie das Paket für Ihre unterstützte Ubuntu-/Debian-Version auf einem **64-Bit-Intel-/AMD-PC (`x86_64` / `amd64`)**. 32-Bit-x86 und ARM werden nicht unterstützt.
 
-Diese ausführbaren Linux-Werkzeuge müssen enthalten sein:
+Das `.deb` enthält die Qt-Laufzeit, Linux-FWDN-Werkzeuge und zugehörige Firmware. Qt SDK und Qt Creator müssen nicht zusätzlich installiert werden. APT installiert die erforderlichen Systemabhängigkeiten:
 
-```text
-tools/fwdn_d3/fwdn_d3
-tools/fwdn_ai/fwdn_ai
-tools/fwdn_vcp/fwdn_vcp
-```
+- `unzip` zum Entpacken offizieller Image-Pakete
+- `acl` für temporären seriellen Zugriff auf AI-G/VCP-G
+- `pkexec` zur Authentifizierung, bei älterer Paketaufteilung alternativ `policykit-1`
+- `udev` für D3-G-USB-Zugriff
+- `libxcb-cursor0` und weitere vom Paket benötigte Systembibliotheken
 
-Der Computer benötigt außerdem:
+Melden Sie sich am lokalen grafischen Desktop des PCs an. Der automatische D3-G-USB-Zugriff benötigt eine aktive Desktopsitzung; eine reine SSH-Anmeldung reicht nicht. Für die temporäre Zugriffsbestätigung bei AI-G/VCP-G muss außerdem ein System-Authentifizierungsagent laufen.
 
-- `unzip` für offizielle ZIP-Pakete
-- `policykit-1` für die Administratorbestätigung
-- `acl` für temporären seriellen Zugriff auf AI-G und VCP-G
-
-Unter Ubuntu kann ein Administrator sie so installieren:
-
-```bash
-sudo apt update
-sudo apt install unzip policykit-1 acl
-```
-
-Starten Sie TOPST Imager oder FWDN **nicht** mit `sudo`. Die Anwendung fordert Administratorrechte nur für temporären Zugriff auf das ausgewählte serielle Gerät an.
+Starten Sie TOPST Imager und FWDN als normaler Benutzer. Administratorrechte werden für die Paketinstallation und bei Bedarf für den temporären seriellen Zugriff auf AI-G/VCP-G verwendet.
 
 ## 2. Linux-Paket installieren und starten
 
-Der Archivname hängt von der Version ab. Für ein `.tar.gz`-Paket:
+Laden Sie das offizielle `.deb` für Ihr unterstütztes Betriebssystem herunter. Für **v0.9.0-b** lautet die Debian-Paketversion **`0.9.0~b`** und der Dateiname `topst-imager_0.9.0~b_amd64.deb`.
+
+Öffnen Sie ein Terminal im Downloadordner und führen Sie Folgendes aus:
 
 ```bash
 cd ~/Downloads
-tar -xzf TOPST-Imager-<version>-Linux-x86_64.tar.gz
-cd TOPST-Imager-<version>-Linux-x86_64
-chmod +x topst-imager
-./topst-imager
+sudo apt update
+sudo apt install ./topst-imager_0.9.0~b_amd64.deb
+topst-imager
 ```
 
-Verwenden Sie die tatsächlichen Datei- und Ordnernamen. Ein Benutzerpaket sollte Qt enthalten. Fehlen Qt-Bibliotheken, laden Sie das vollständige offizielle Linux-Paket herunter, statt die Anwendung als root auszuführen.
+Passen Sie Ordner und Dateinamen an den tatsächlichen Download an. Führen Sie den letzten Befehl `topst-imager` **ohne `sudo`** aus. Ein Start über das Anwendungsmenü ist ebenfalls möglich.
+
+Das Paket installiert die Anwendung unter `/opt/topst-imager`, den Startbefehl unter `/usr/bin` sowie die D3-G-USB-Zugriffsregel und lädt diese neu. Verbinden Sie nach der Installation USB erneut, während Sie am lokalen Desktop angemeldet sind.
+
+Das Entwicklerarchiv `.tar.gz` installiert weder die Qt-Laufzeit noch die D3-G-udev-Regel automatisch. Dieses Handbuch verwendet das `.deb`-Paket.
 
 ## 3. Image unter Linux auswählen
 
@@ -316,18 +316,21 @@ Ohne den Windows-VTC-Installer besteht die Einrichtung aus zwei Schritten.
 
 ![D3-G-Bootmodus und Board-Erkennung unter Linux](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/de/Linux/TOPST%20Imager%20D3-G%20Boot%20Mode.png)
 
-1. Halten Sie die **BOOT**-Taste gedrückt.
-2. Drücken Sie die **RESET**-Taste und lassen Sie die **RESET**-Taste los.
-3. Lassen Sie die **BOOT**-Taste los.
-4. Verbinden Sie das FWDN-USB-Type-C-Datenkabel.
-5. Wählen Sie bei Bedarf **Erneut prüfen**.
-6. Fahren Sie nach Erkennung von D3-G fort.
+1. Melden Sie sich am lokalen PC-Desktop an und verbinden Sie nur ein D3-G-Board.
+2. Halten Sie **BOOT**, drücken und lösen Sie **RESET** und lassen Sie anschließend **BOOT** los.
+3. Verbinden Sie das FWDN-USB-Type-C-Datenkabel.
+4. Wählen Sie bei Bedarf **Erneut prüfen**.
+5. Sobald das Board erkannt und **Flashen starten** aktiviert ist, wählen Sie diese Schaltfläche.
 
-Linux erkennt das D3-G-FWDN-USB-Gerät direkt. Prüfen Sie sonst Datenkabel, Stromversorgung, Bootmodus und die mitgelieferte installierte udev-Regel.
+Das `.deb` installiert eine udev-Regel für D3-G-FWDN-USB (`140e:b201`). Das Betriebssystem gewährt dem aktiven lokalen Desktopbenutzer bei jeder USB-Verbindung Lese- und Schreibzugriff, auch bei der USB-Neuerkennung während FWDN. **D3-G hat keine Schaltfläche für temporären Zugriff.** Der Zugriff wird über Desktopsitzung und USB-Verbindung verwaltet, nicht über eine temporäre serielle ACL der Anwendung.
+
+Bleibt **Flashen starten** deaktiviert, verbinden Sie USB erneut, wiederholen Sie den Bootmodus und wählen Sie **Erneut prüfen**. Installieren Sie bei weiter fehlendem Zugriff das aktuelle offizielle `.deb` erneut und prüfen Sie die Anmeldung am lokalen Desktop. Starten Sie die Anwendung nicht mit `sudo`.
 
 ### Schritt 2: Flashen
 
 Warten Sie auf Download, Entpacken und Flashen. Eigene `.fai`-Images zeigen nur den Flash-Fortschritt.
+
+Ein einzelner Fortschrittswert von 100% bedeutet nicht zwangsläufig, dass alle FWDN-Schritte beendet sind. Warten Sie auf **Abgeschlossen**.
 
 ## 5. AI-G unter Linux flashen
 
@@ -347,15 +350,18 @@ Die Linux-Ethernet-Adresse wird nicht automatisch geändert. Richten Sie sie in 
 6. Lassen Sie Gateway und DNS ohne andere Administratorvorgaben leer.
 7. Übernehmen Sie die Änderung, verbinden Sie das Kabelnetz erneut und kehren Sie zur Anwendung zurück.
 
+Wählen Sie nach der Rückkehr zu TOPST Imager den mit AI-G verbundenen kabelgebundenen Adapter, bei Bedarf **Aktualisieren**, und nach abgeschlossener PC-Netzwerkeinrichtung **Weiter**. Die Anwendung stellt Ihre Netzwerkeinstellungen anschließend nicht wieder her.
+
 ### Schritt 2: Bootmodus, COM-Port und temporärer Zugriff
 
-1. Folgen Sie der Animation.
-2. Wählen Sie den AI-G-Port, etwa `/dev/ttyUSB0`.
-3. Wählen Sie bei fehlendem Schreibzugriff **Temporären Zugriff gewähren**.
-4. Bestätigen Sie das Linux-Administratorfenster.
-5. Sobald der Zugriff bereit ist, wird die Flash-Schaltfläche verfügbar.
+1. Folgen Sie der Animation: **BOOT** halten, **RESET** drücken und loslassen, dann **BOOT** loslassen.
+2. Wählen Sie den AI-G-Port, beispielsweise `/dev/ttyUSB0` oder `/dev/ttyACM0`.
+3. Falls **Temporären Zugriff gewähren** erscheint, wählen Sie die Schaltfläche und bestätigen Sie die Systemauthentifizierung.
+4. Sobald der Port les- und schreibbar und das Netzwerk bereit ist, wählen Sie **Flashen starten**.
 
-Der Zugriff gilt nur für das ausgewählte serielle Gerät. Er endet nach Flashen, Abbruch oder Verlassen der Flash-Seite. Eine dauerhafte Mitgliedschaft in `dialout` ist nicht nötig.
+Die Zugriffsschaltfläche erscheint nur, wenn dem aktuellen Benutzer Lese- oder Schreibzugriff fehlt. Sie hängt nicht von einer bestimmten Zahl wie `600` ab. Für bereits zugängliche Ports ist keine weitere Authentifizierung nötig.
+
+Der temporäre Zugriff gilt nur für den aktuellen Benutzer und das ausgewählte serielle Gerät. Er wird nach Abschluss, Fehlschlag oder Abbruch von FWDN sowie beim Verlassen der Einrichtung entfernt. Eine dauerhafte `dialout`-Mitgliedschaft ist nicht nötig. Folgen Sie bei abgebrochener oder fehlgeschlagener Authentifizierung der Fehlermeldung und versuchen Sie es erneut.
 
 ### Schritt 3: Flashen
 
@@ -369,10 +375,12 @@ Wie unter Windows gibt es zwei Einrichtungsschritte.
 
 ![VCP-G-Bootmodus, COM-Port und temporärer Zugriff unter Linux](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/de/Linux/TOPST%20Imager%20VCP-G%20Boot%20Mode%20and%20COM%20Port.png)
 
-1. Folgen Sie der Bootmodus-Anleitung.
-2. Wählen Sie den VCP-G-Port, etwa `/dev/ttyUSB0`.
-3. Wählen Sie gegebenenfalls **Temporären Zugriff gewähren** und bestätigen Sie das Administratorfenster.
-4. Fahren Sie fort, sobald der Port zugänglich ist.
+1. Folgen Sie der Anleitung: **FWDN** halten, **RESET** drücken und loslassen, dann **FWDN** loslassen.
+2. Wählen Sie den VCP-G-Port, beispielsweise `/dev/ttyUSB0` oder `/dev/ttyACM0`.
+3. Wählen Sie **Temporären Zugriff gewähren**, falls angezeigt, und bestätigen Sie die Systemauthentifizierung. Bei bereits les- und schreibbarem Port ist dies nicht erforderlich.
+4. Wählen Sie bei zugänglichem Port **Flashen starten**.
+
+Wie bei AI-G gilt der Zugriff nur für den aktuellen Benutzer und das gewählte serielle Gerät. Er wird nach Ende von FWDN oder beim Verlassen der Einrichtung entfernt.
 
 ### Schritt 2: Flashen
 
@@ -392,6 +400,8 @@ Bei einer Internetunterbrechung lassen Sie die Anwendung geöffnet und verbinden
 
 Manche behebbaren Flash-Fehler behalten das vorbereitete Paket vorübergehend, damit Sie ohne erneuten Download zum angegebenen Schritt zurückkehren können.
 
+Bietet ein Downloadfehler **Erneut versuchen** an, stellen Sie die Netzwerkverbindung wieder her und wählen Sie die Schaltfläche. Unterstützt der Server es, wird der Download fortgesetzt.
+
 ## 8. Wenn ein Fehlerfenster erscheint
 
 Bekannte FWDN-Fehler werden sofort angezeigt. Lesen Sie bei einem Drei-Sekunden-Countdown die Meldung; danach kehrt die Anwendung zum erforderlichen Wiederherstellungsschritt zurück. Prüfen Sie die Punkte und wählen Sie **Bestätigen**.
@@ -405,6 +415,10 @@ Prüfen Sie:
 3. Firmware Download Mode
 
 Die Anwendung kehrt zum D3-G-Bootmodus zurück.
+
+### D3-G-USB-Zugriffsfehler unter Linux
+
+Bei `LIBUSB_ERROR_ACCESS` oder `Failed to open USB Port` verbinden Sie USB erneut, wechseln erneut in den Firmware Download Mode und wählen **Erneut prüfen**. Prüfen Sie, ob das aktuelle offizielle `.deb` installiert ist und Sie eine aktive lokale Desktopsitzung verwenden. Die Verbindungsanzeige allein garantiert keine USB-Zugriffsrechte. Verbinden Sie nur ein D3-G-Board und starten Sie die Anwendung als normaler Benutzer.
 
 ### AI-G-Verbindungs- oder Synchronisationsfehler
 
@@ -432,7 +446,8 @@ Bei `GetLastError : 22` prüfen Sie die FWDN-USB-Type-C-Verbindung.
 2. Verbinden Sie das USB-Datenkabel erneut.
 3. Wiederholen Sie den Firmware Download Mode.
 4. Aktualisieren Sie die Liste.
-5. Wählen Sie unter Linux nach der Portauswahl **Temporären Zugriff gewähren**.
+
+Wählen Sie unter Linux zuerst einen Port. Verwenden Sie **Temporären Zugriff gewähren** nur, wenn die Schaltfläche angezeigt wird. Startet die Authentifizierung nicht, prüfen Sie `pkexec`, `setfacl` und den System-Authentifizierungsagenten.
 
 ### Flashen schlägt vollständig fehl
 
@@ -441,6 +456,8 @@ Bei `Failed to write in eFlash` oder `Failed FWDN` beginnen Sie nach Meldung wie
 ## 9. Protokolldateien
 
 Geben Sie bei Hilfsanfragen vollständige Fehlermeldung, Boardname, Image-Version, Betriebssystem und Protokolldatei an.
+
+Im Fehlerfenster kopiert **Details kopieren** die Fehlerinformationen; **Protokollordner öffnen** öffnet das Logverzeichnis. Geben Sie bei einer Supportanfrage auch die Anwendungsversion (**v0.9.0-b**), die Betriebssystemversion und das Protokoll an.
 
 Windows-Protokollpfad:
 

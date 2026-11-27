@@ -1,5 +1,7 @@
 # TOPST Imager 用户指南
 
+> **适用版本：** 本指南适用于 TOPST Imager **v0.9.0-b（测试版）**。
+
 TOPST Imager 用于在 TOPST 开发板上安装操作系统或固件。无需编程或电子知识。请保持本指南打开，并逐个画面操作。
 
 > **重要：** 烧录可能会清除开发板 eMMC 中的所有内容。开始前请备份所需文件。
@@ -70,15 +72,20 @@ TOPST Imager 用于在 TOPST 开发板上安装操作系统或固件。无需编
 
 ### 1.2 安装
 
-安装程序支持韩语和英语。以下 **Install** 和 **Launch TOPST Imager now** 为英语安装程序中的文字。
+1. 下载官方 Windows 安装文件 **TOPST Imager.exe**。
+2. 双击安装文件。
+3. 在欢迎页面确认应用名称和版本，然后选择 **Next**。
+4. 选择安装目录以及是否创建桌面快捷方式。
+5. 选择 **Install**。
+6. 在最后一页选择 **Launch TOPST Imager now** 启动应用。
 
-1. 下载官方 TOPST Imager Windows 安装程序。
-2. 双击安装程序。
-3. 阅读并接受许可协议。
-4. 选择 **Install**。
-5. 完成后选择 **Launch TOPST Imager now**。
+默认安装目录：
 
-启动应用或 VTC 驱动安装程序时，Windows 可能请求管理员权限。请确认文件来自官方 TOPST 发行包后再选择 **是**。
+```text
+%LOCALAPPDATA%\Programs\TOPST Imager
+```
+
+安装程序支持韩语和英语，上述按钮为英语安装程序中的文字。安装程序和应用以普通用户权限运行。安装 D3-G VTC 驱动时，TOPST Imager 会请求 Windows 管理员授权。检测到已有安装时，请按提示关闭应用并重新安装。
 
 ## 2. 选择开发板、操作系统和版本
 
@@ -169,11 +176,13 @@ AI-G 烧录设置分为三步。
 ![AI-G 以太网适配器和网络设置](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/TOPST%20Imager%20AI-G%20Ethernet%20Setup.png)
 
 1. 用以太网线直接连接计算机和 AI-G。
-2. 选择连接 AI-G 的有线适配器，而非 Wi-Fi。
-3. 出现提示时允许应用设置临时地址 `192.168.0.8/24`。
-4. 网络就绪后继续。
+2. 打开 Windows 网络适配器设置（按 `Win + R` 输入 `ncpa.cpl`），打开连接 AI-G 的有线适配器的 IPv4 属性。
+3. 将 IP 地址设为 `192.168.0.8`，子网掩码设为 `255.255.255.0`（前缀长度 `24`）。除非网络管理员另有要求，否则网关和 DNS 留空。
+4. 应用设置并返回 TOPST Imager。
+5. 选择该有线以太网适配器，必要时选择 **刷新**，不要选择 Wi-Fi。
+6. 显示 **PC网络设置完成** 后选择 **下一步**。
 
-操作完成或取消后，TOPST Imager 会恢复临时更改的 Windows 网络设置。
+TOPST Imager 只检查配置，不会更改或恢复网络地址。使用 AI-G 后，如有需要，请自行恢复原来的网络设置。
 
 ### 第 2 步：启动模式与 COM 端口
 
@@ -199,13 +208,10 @@ VCP-G 烧录设置分为两步。
 
 ![VCP-G 启动模式和 COM 端口选择](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/TOPST%20Imager%20VCP-G%20Boot%20Mode%20and%20COM%20Port.png)
 
-启动模式指南和 COM 端口选择在同一画面。
-
-1. 按动画将 VCP-G 设为 Firmware Download Mode。
-2. 按指南要求按下并松开 **RESET** 按钮。
-3. 选择 VCP-G 的 COM 端口。
-4. 再次检查电源及 FWDN USB Type-C 数据线。
-5. 继续烧录。
+1. 按动画指示按住 **FWDN**，按下并松开 **RESET**，然后松开 **FWDN**。
+2. 选择 VCP-G 的 COM 端口。
+3. 再次检查电源和 FWDN USB Type-C 数据线。
+4. 确认端口正确后选择 **开始烧录**。
 
 ### 第 2 步：烧录
 
@@ -241,44 +247,38 @@ VCP-G 烧录设置分为两步。
 
 ## 1. Linux 要求
 
-当前发行包支持 **x86_64 Linux**。Windows `.exe` FWDN 文件不能在 Linux 使用。
+请使用适用于受支持 Ubuntu/Debian 版本的 **64 位 Intel/AMD PC（`x86_64` / `amd64`）** 软件包。当前不支持 32 位 x86 和 ARM。
 
-发行应用必须包含以下 Linux 可执行工具：
+`.deb` 包含 Qt 运行时、Linux FWDN 工具和配套固件，无需另外安装 Qt SDK 或 Qt Creator。APT 会安装所需系统依赖：
 
-```text
-tools/fwdn_d3/fwdn_d3
-tools/fwdn_ai/fwdn_ai
-tools/fwdn_vcp/fwdn_vcp
-```
+- 用于解压官方镜像包的 `unzip`
+- 用于 AI-G/VCP-G 临时串口访问的 `acl`
+- 用于认证的 `pkexec`（采用旧包结构的发行版使用 `policykit-1`）
+- 用于 D3-G USB 访问的 `udev`
+- `libxcb-cursor0` 及软件包要求的其他系统库
 
-计算机还需要：
+请登录 PC 的本地图形桌面。D3-G 自动 USB 权限依赖活动的桌面会话，仅通过 SSH 登录不能获得此权限。AI-G/VCP-G 临时访问认证还需要运行中的系统认证代理。
 
-- 用于官方 ZIP 包的 `unzip`
-- 用于管理员确认窗口的 `policykit-1`
-- 用于 AI-G 和 VCP-G 临时串口访问的 `acl`
-
-Ubuntu 管理员可执行：
-
-```bash
-sudo apt update
-sudo apt install unzip policykit-1 acl
-```
-
-**不要**用 `sudo` 运行 TOPST Imager 或 FWDN。应用仅在需要授予所选串口设备临时访问权限时请求管理员权限。
+请以普通用户运行 TOPST Imager 和 FWDN。管理员权限仅用于安装软件包，以及需要时为 AI-G/VCP-G 授予临时串口权限。
 
 ## 2. 安装并启动 Linux 包
 
-压缩文件名可能随版本变化。`.tar.gz` 包示例：
+下载适用于当前受支持 OS 的官方 `.deb`。**v0.9.0-b** 对应的 Debian 包版本为 **`0.9.0~b`**，文件名为 `topst-imager_0.9.0~b_amd64.deb`。
+
+在下载目录中打开终端并运行：
 
 ```bash
 cd ~/Downloads
-tar -xzf TOPST-Imager-<version>-Linux-x86_64.tar.gz
-cd TOPST-Imager-<version>-Linux-x86_64
-chmod +x topst-imager
-./topst-imager
+sudo apt update
+sudo apt install ./topst-imager_0.9.0~b_amd64.deb
+topst-imager
 ```
 
-请使用下载包的实际文件和文件夹名称。用户包应包含 Qt 运行时；若缺少 Qt 库，请下载完整官方 Linux 包，而不要以 root 运行。
+若目录或文件名不同，请替换为实际名称。最后的 `topst-imager` 命令应**不带 `sudo`**运行，也可从应用菜单启动。
+
+软件包将应用安装到 `/opt/topst-imager`，并在 `/usr/bin` 添加启动命令，同时安装并重新加载 D3-G USB 访问规则。安装后，请在已登录本地桌面的状态下重新连接 USB。
+
+开发用 `.tar.gz` 不会自动安装 Qt 运行时和 D3-G udev 规则。本指南的用户安装步骤以 `.deb` 为准。
 
 ## 3. 在 Linux 上选择镜像
 
@@ -316,18 +316,21 @@ chmod +x topst-imager
 
 ![Linux 上的 D3-G 启动模式与开发板检测](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/Linux/TOPST%20Imager%20D3-G%20Boot%20Mode.png)
 
-1. 按住 **BOOT** 按钮。
-2. 按下并松开 **RESET** 按钮。
-3. 松开 **BOOT** 按钮。
-4. 连接 FWDN USB Type-C 数据线。
-5. 必要时选择 **重新检查**。
-6. 检测到 D3-G 后继续。
+1. 登录 PC 的本地桌面，并仅连接一块 D3-G。
+2. 按住 **BOOT**，按下并松开 **RESET**，然后松开 **BOOT**。
+3. 连接 FWDN USB Type-C 数据线。
+4. 必要时选择 **重新检查**。
+5. 检测到开发板且 **开始烧录** 可用后，选择 **开始烧录**。
 
-Linux 直接检测 D3-G FWDN USB 设备。未检测到时，请检查数据线、电源、启动模式，以及 Linux 包提供且已安装的 udev 规则。
+`.deb` 会安装 D3-G FWDN USB（`140e:b201`）的 udev 规则。每次 USB 连接时，OS 都会向当前活动的本地桌面用户授予读写权限，包括 FWDN 期间的 USB 重新枚举。**D3-G 没有“授予临时权限”按钮。** 权限由桌面会话和 USB 连接管理，不使用应用级临时串口 ACL。
+
+若 **开始烧录** 仍不可用，请重新连接 USB、再次进入启动模式并选择 **重新检查**。仍无法访问时，请重新安装最新官方 `.deb`，并确认已登录 PC 的本地桌面。不要用 `sudo` 启动应用。
 
 ### 第 2 步：烧录
 
 等待下载、解压和烧录完成。自定义 `.fai` 镜像仅显示烧录进度。
+
+单个进度达到 100% 不一定表示所有 FWDN 操作已结束，请等待 **完成** 页面。
 
 ## 5. 在 Linux 上烧录 AI-G
 
@@ -347,15 +350,18 @@ Linux 以太网地址不会自动更改，请在网络设置中配置：
 6. 除非网络管理员另有要求，否则网关和 DNS 留空。
 7. 应用更改，重新连接有线网络，返回 TOPST Imager。
 
+返回 TOPST Imager，选择连接 AI-G 的有线适配器，必要时选择 **刷新**；显示 **PC网络设置完成** 后选择 **下一步**。应用不会在使用后恢复网络设置。
+
 ### 第 2 步：启动模式、COM 端口和临时访问
 
-1. 按启动模式动画操作。
-2. 选择 AI-G 端口，例如 `/dev/ttyUSB0`。
-3. 端口不可写时选择 **授予临时权限**。
-4. 批准 Linux 管理员窗口。
-5. 权限就绪后烧录按钮可用。
+1. 按动画指示按住 **BOOT**，按下并松开 **RESET**，然后松开 **BOOT**。
+2. 选择 AI-G 端口，例如 `/dev/ttyUSB0` 或 `/dev/ttyACM0`。
+3. 若显示 **授予临时权限**，选择它并完成系统认证。
+4. 确认端口可读写且网络就绪后，选择 **开始烧录**。
 
-临时权限仅作用于所选串口设备，在烧录后、取消后或离开烧录画面后释放。无需将用户永久加入 `dialout` 组。
+权限按钮仅在当前用户缺少读写权限时显示，不是按 `600` 等固定权限数值判断。已可访问的端口不需要再次认证。
+
+临时权限仅授予当前用户所选的串口设备，在 FWDN 完成、失败、取消或离开设置页面时撤销。无需永久加入 `dialout` 组。若取消认证或认证失败，请根据错误提示重试。
 
 ### 第 3 步：烧录
 
@@ -369,10 +375,12 @@ Linux 以太网地址不会自动更改，请在网络设置中配置：
 
 ![Linux 上的 VCP-G 启动模式、COM 端口与临时访问](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh/Linux/TOPST%20Imager%20VCP-G%20Boot%20Mode%20and%20COM%20Port.png)
 
-1. 按启动模式指南操作。
-2. 选择 VCP-G 端口，例如 `/dev/ttyUSB0`。
-3. 如果显示 **授予临时权限**，请选择并批准管理员窗口。
-4. 所选端口可访问后继续。
+1. 按指示按住 **FWDN**，按下并松开 **RESET**，然后松开 **FWDN**。
+2. 选择 VCP-G 端口，例如 `/dev/ttyUSB0` 或 `/dev/ttyACM0`。
+3. 若显示 **授予临时权限**，选择并完成系统认证；端口已可读写时无需此操作。
+4. 端口可访问后选择 **开始烧录**。
+
+与 AI-G 相同，权限仅授予当前用户所选的串口设备，并在 FWDN 结束或离开设置页面时撤销。
 
 ### 第 2 步：烧录
 
@@ -392,6 +400,8 @@ Linux 以太网地址不会自动更改，请在网络设置中配置：
 
 某些可恢复的烧录错误会临时保留准备好的包，便于返回指定设置步骤而无需重新下载。
 
+若下载错误窗口显示 **重试**，请恢复网络连接后选择它。服务器支持时，可从已下载部分继续。
+
 ## 8. 出现错误窗口时
 
 应用检测到已知 FWDN 错误后会立即打开错误窗口。如显示三秒倒计时，请阅读消息；倒计时后应用返回所需恢复步骤。检查所列项目后选择 **确认**。
@@ -405,6 +415,10 @@ Linux 以太网地址不会自动更改，请在网络设置中配置：
 3. 是否进入 Firmware Download Mode
 
 应用返回 D3-G 启动模式步骤。
+
+### Linux 上的 D3-G USB 访问权限错误
+
+若出现 `LIBUSB_ERROR_ACCESS` 或 `Failed to open USB Port`，请重新连接 USB，再次进入 Firmware Download Mode 并选择 **重新检查**。确认已安装最新官方 `.deb`，且正在使用活动的本地桌面会话。“已连接”并不单独保证 USB 访问权限。请仅连接一块 D3-G，并以普通用户运行应用。
 
 ### AI-G 连接或同步错误
 
@@ -432,7 +446,8 @@ Linux 以太网地址不会自动更改，请在网络设置中配置：
 2. 重新连接 USB 数据线。
 3. 再次进入 Firmware Download Mode。
 4. 刷新端口列表。
-5. Linux 上选择端口后选择 **授予临时权限**。
+
+在 Linux 上先选择端口，仅在显示 **授予临时权限** 按钮时使用它。若无法开始认证，请检查 `pkexec`、`setfacl` 和系统认证代理。
 
 ### 烧录完全失败
 
@@ -441,6 +456,8 @@ Linux 以太网地址不会自动更改，请在网络设置中配置：
 ## 9. 日志文件
 
 求助时提供完整错误消息、开发板名称、所选镜像版本、操作系统和日志文件。
+
+在错误窗口中，**复制详细信息** 可复制错误信息，**打开日志文件夹** 可打开日志目录。请求帮助时，请同时提供应用版本（**v0.9.0-b**）、OS 版本和日志。
 
 Windows 日志位置：
 
