@@ -2,6 +2,8 @@
 
 > **適用版本：** 本指南適用於 TOPST Imager **v0.9.0-b（測試版）**。
 
+> [TOPST Imager 下載](https://topst.ai/tech/docs?page=Downloads/TOPST+Imager.md)
+
 TOPST Imager 用於在 TOPST 開發板上安裝作業系統或韌體。不需要程式設計或電子知識。請保持本指南開啟，逐一依畫面操作。
 
 > **重要：** 燒錄可能會清除開發板 eMMC 中的所有內容。開始前請備份所需檔案。
@@ -74,7 +76,7 @@ TOPST Imager 用於在 TOPST 開發板上安裝作業系統或韌體。不需要
 
 ### 1.2 安裝
 
-1. 下載官方 Windows 安裝檔 **TOPST Imager.exe**。
+1. 從[TOPST Imager 下載](https://topst.ai/tech/docs?page=Downloads/TOPST+Imager.md)下載 Windows ZIP 並解壓縮。
 2. 按兩下安裝檔。
 3. 在歡迎頁面確認應用程式名稱與版本，然後選取 **Next**。
 4. 選擇安裝資料夾，以及是否建立桌面捷徑。
@@ -325,6 +327,19 @@ VCP-G 燒錄設定分為兩步。
 
 請使用適用於目前受支援 OS 的官方 `.deb` 套件。**v0.9.0-b** 對應的 Debian 套件版本為 **`0.9.0~b`**，檔名為 `topst-imager_0.9.0~b_amd64.deb`。
 
+**安裝下載的套件**
+
+從[TOPST Imager 下載](https://topst.ai/tech/docs?page=Downloads/TOPST+Imager.md)下載 Linux tar.gz 並解壓縮。在解壓縮後的資料夾開啟終端機，執行以下指令：
+
+```bash
+sha256sum -c SHA256SUMS.txt
+sudo apt update
+sudo apt install ./topst-imager_0.9.0~b_amd64.deb
+topst-imager
+```
+
+**透過 APT 安裝**
+
 開啟終端機並執行以下指令：
 
 ```bash
@@ -337,7 +352,7 @@ topst-imager
 
 套件將應用程式安裝到 `/opt/topst-imager`，並在 `/usr/bin` 加入啟動指令，同時安裝並重新載入 D3-G USB 存取規則。安裝後，請在已登入本機桌面的狀態下重新連接 USB。
 
-開發用 `.tar.gz` 不會自動安裝 Qt 執行階段與 D3-G udev 規則。本指南的使用者安裝步驟以 `.deb` 為準。
+下載頁面的 Linux tar.gz 包含 `.deb` 安裝套件、README 與校驗檔案。解壓縮後安裝 `.deb` 時，也會安裝 Qt 執行階段與 D3-G udev 規則。
 
 ## 2. 選取開發板、作業系統與版本
 

@@ -2,6 +2,8 @@
 
 > **Version:** This guide describes TOPST Imager **v0.9.0-b (beta)**.
 
+> [TOPST Imager downloads](https://topst.ai/tech/docs?page=Downloads/TOPST+Imager.md)
+
 TOPST Imager installs an operating system or firmware on a TOPST board. You do not need to know programming or electronics. Keep this guide open and follow one screen at a time.
 
 > **Important:** Flashing can erase everything stored in the board's eMMC. Back up any files you need before you begin.
@@ -74,7 +76,7 @@ Supported languages are Korean, English, Japanese, Simplified Chinese, Tradition
 
 ### 1.2 Installation
 
-1. Download the official **TOPST Imager.exe** Windows installer.
+1. Download the Windows ZIP from [TOPST Imager downloads](https://topst.ai/tech/docs?page=Downloads/TOPST+Imager.md) and extract it.
 2. Double-click the installer.
 3. Check the application name and version on the welcome page, and select **Next**.
 4. Choose the installation folder and whether to create a desktop shortcut.
@@ -325,6 +327,19 @@ Start TOPST Imager as your normal user. Administrator permission is used to inst
 
 Use the official `.deb` package for your supported OS. For **v0.9.0-b**, the Debian package version is **`0.9.0~b`** and the filename is `topst-imager_0.9.0~b_amd64.deb`.
 
+**Install the downloaded package**
+
+Download the Linux tar.gz from [TOPST Imager downloads](https://topst.ai/tech/docs?page=Downloads/TOPST+Imager.md) and extract it. Open a terminal in the extracted folder and run:
+
+```bash
+sha256sum -c SHA256SUMS.txt
+sudo apt update
+sudo apt install ./topst-imager_0.9.0~b_amd64.deb
+topst-imager
+```
+
+**Install using APT**
+
 Open a terminal and run:
 
 ```bash
@@ -337,7 +352,7 @@ Run the final `topst-imager` command **without `sudo`**. You can also launch TOP
 
 The package installs the app under `/opt/topst-imager` and a launcher in `/usr/bin`. It also installs and reloads the D3-G USB access rule. After installation, reconnect the board's USB cable while logged in at the local desktop.
 
-The developer `.tar.gz` package does not automatically install the Qt runtime or the D3-G udev rule. The user steps in this guide use the `.deb` package.
+The Linux tar.gz on the download page contains the `.deb` installation package, README and checksum file. Installing the extracted `.deb` also installs the Qt runtime and D3-G udev rule.
 
 ## 2. Select a Board, Operating System, and Version
 

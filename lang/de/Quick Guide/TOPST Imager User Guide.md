@@ -2,6 +2,8 @@
 
 > **Version:** Dieses Handbuch beschreibt TOPST Imager **v0.9.0-b (Beta)**.
 
+> [TOPST Imager Downloads](https://topst.ai/tech/docs?page=Downloads/TOPST+Imager.md)
+
 TOPST Imager installiert ein Betriebssystem oder eine Firmware auf einem TOPST-Board. Programmier- oder Elektronikkenntnisse sind nicht erforderlich. Lassen Sie diese Anleitung geöffnet und folgen Sie einem Bildschirm nach dem anderen.
 
 > **Wichtig:** Beim Flashen können alle Daten im eMMC des Boards gelöscht werden. Sichern Sie vor dem Start alle benötigten Dateien.
@@ -74,7 +76,7 @@ Unterstützt werden Koreanisch, Englisch, Japanisch, vereinfachtes und tradition
 
 ### 1.2 Installation
 
-1. Laden Sie den offiziellen Windows-Installer **TOPST Imager.exe** herunter.
+1. Laden Sie die Windows-ZIP-Datei von [TOPST Imager Downloads](https://topst.ai/tech/docs?page=Downloads/TOPST+Imager.md) herunter und entpacken Sie sie.
 2. Doppelklicken Sie auf die Datei.
 3. Prüfen Sie auf der Begrüßungsseite den Namen und die Version und wählen Sie **Next**.
 4. Wählen Sie den Installationsordner und die gewünschte Desktopverknüpfung.
@@ -325,6 +327,19 @@ Starten Sie TOPST Imager als normaler Benutzer. Administratorrechte werden für 
 
 Verwenden Sie das offizielle `.deb`-Paket für Ihr unterstütztes Betriebssystem. Für **v0.9.0-b** lautet die Debian-Paketversion **`0.9.0~b`** und der Dateiname `topst-imager_0.9.0~b_amd64.deb`.
 
+**Heruntergeladenes Paket installieren**
+
+Laden Sie die Linux-tar.gz-Datei von [TOPST Imager Downloads](https://topst.ai/tech/docs?page=Downloads/TOPST+Imager.md) herunter und entpacken Sie sie. Öffnen Sie im entpackten Ordner ein Terminal und führen Sie Folgendes aus:
+
+```bash
+sha256sum -c SHA256SUMS.txt
+sudo apt update
+sudo apt install ./topst-imager_0.9.0~b_amd64.deb
+topst-imager
+```
+
+**Mit APT installieren**
+
 Öffnen Sie ein Terminal und führen Sie folgende Befehle aus:
 
 ```bash
@@ -337,7 +352,7 @@ Führen Sie den letzten Befehl `topst-imager` **ohne `sudo`** aus. Sie können T
 
 Das Paket installiert die Anwendung unter `/opt/topst-imager`, den Startbefehl unter `/usr/bin` sowie die D3-G-USB-Zugriffsregel und lädt diese neu. Verbinden Sie nach der Installation USB erneut, während Sie am lokalen Desktop angemeldet sind.
 
-Das Entwicklerarchiv `.tar.gz` installiert weder die Qt-Laufzeit noch die D3-G-udev-Regel automatisch. Dieses Handbuch verwendet das `.deb`-Paket.
+Die Linux-tar.gz-Datei auf der Downloadseite enthält das `.deb`-Installationspaket, eine README und eine Prüfsummendatei. Bei der Installation der entpackten `.deb`-Datei werden auch die Qt-Laufzeit und die D3-G-udev-Regel installiert.
 
 ## 2. Board, Betriebssystem und Version auswählen
 

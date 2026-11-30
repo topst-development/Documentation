@@ -2,6 +2,8 @@
 
 > **기준 버전:** 이 가이드는 TOPST Imager **v0.9.0-b(베타)** 기준입니다.
 
+> [TOPST Imager 다운로드](https://topst.ai/tech/docs?page=Downloads/TOPST+Imager.md)
+
 TOPST Imager는 TOPST 보드에 운영체제 또는 펌웨어를 설치합니다. 프로그래밍이나 전자공학 지식은 필요하지 않습니다. 이 가이드를 열어 두고 화면을 하나씩 따라 진행하세요.
 
 > **중요:** 플래싱하면 보드 eMMC에 저장된 모든 데이터가 삭제될 수 있습니다. 시작하기 전에 필요한 파일을 백업하세요.
@@ -74,7 +76,7 @@ TOPST Imager는 TOPST 보드에 운영체제 또는 펌웨어를 설치합니다
 
 ### 1.2 설치
 
-1. 공식 Windows 설치 파일 **TOPST Imager.exe**를 다운로드합니다.
+1. [TOPST Imager 다운로드](https://topst.ai/tech/docs?page=Downloads/TOPST+Imager.md)에서 Windows용 ZIP을 다운로드하고 압축을 해제합니다.
 2. 설치 파일을 두 번 클릭합니다.
 3. 시작 화면에서 앱 이름과 버전을 확인하고 **다음**을 선택합니다.
 4. 설치 폴더와 바탕 화면 바로 가기 생성 여부를 선택합니다.
@@ -325,6 +327,19 @@ TOPST Imager는 일반 사용자로 실행하세요. 관리자 권한은 패키�
 
 사용하는 OS를 지원하는 공식 `.deb` 패키지를 사용합니다. **v0.9.0-b**의 Debian 패키지 버전은 **`0.9.0~b`**이며 파일 이름은 `topst-imager_0.9.0~b_amd64.deb`입니다.
 
+**다운로드한 패키지로 설치**
+
+[TOPST Imager 다운로드](https://topst.ai/tech/docs?page=Downloads/TOPST+Imager.md)에서 Linux용 tar.gz를 다운로드하고 압축을 해제합니다. 압축을 해제한 폴더에서 터미널을 열고 다음 명령을 실행합니다.
+
+```bash
+sha256sum -c SHA256SUMS.txt
+sudo apt update
+sudo apt install ./topst-imager_0.9.0~b_amd64.deb
+topst-imager
+```
+
+**APT로 설치**
+
 터미널을 열고 다음 명령을 실행합니다.
 
 ```bash
@@ -337,7 +352,7 @@ topst-imager
 
 패키지는 `/opt/topst-imager`에 앱을 설치하고 `/usr/bin`에 실행 명령을 추가합니다. D3-G USB 접근 규칙도 설치하고 다시 불러옵니다. 설치 후 로컬 데스크톱에 로그인한 상태에서 보드의 USB 케이블을 다시 연결하세요.
 
-개발용 `.tar.gz` 패키지는 Qt 런타임이나 D3-G udev 규칙을 자동 설치하지 않습니다. 이 가이드의 사용자 설치 절차는 `.deb` 패키지를 기준으로 합니다.
+다운로드 페이지의 Linux tar.gz에는 `.deb` 설치 패키지, README, 체크섬 파일이 포함되어 있습니다. 압축을 해제한 뒤 `.deb`를 설치하면 Qt 런타임과 D3-G udev 규칙도 함께 설치됩니다.
 
 ## 2. 보드, 운영체제 및 버전 선택
 
