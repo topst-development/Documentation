@@ -285,6 +285,20 @@ Da die Datei lokal vorliegt, sind **Download** und **Entpacken** ausgeblendet. D
 
 ![TOPST Imager Custom ROM Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/de/TOPST%20Imager%20Custom%20ROM%20Flashing.png)
 
+## 7. Nach dem Flashen
+
+1. Prüfen Sie, ob **Abgeschlossen** angezeigt wird.
+2. Warten Sie auf die Abschlussmeldung der Anwendung.
+3. Schalten Sie das Board sicher aus.
+4. Entfernen Sie FWDN oder stellen Sie die normale Verkabelung her.
+5. Schalten Sie das Board ein und prüfen Sie den Start des neuen Systems.
+
+Beachten Sie drei Regeln:
+
+1. Wählen Sie Board und Image sorgfältig.
+2. Trennen Sie während des Flashens niemals Strom oder Kabel.
+3. Prüfen Sie bei Fehlern alle angezeigten Punkte von oben nach unten.
+
 ---
 
 # Linux
@@ -511,11 +525,25 @@ Da die Datei lokal vorliegt, sind **Download** und **Entpacken** ausgeblendet. D
 
 ![TOPST Imager Custom ROM Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/de/Linux/TOPST%20Imager%20Custom%20ROM%20Flashing.png)
 
+## 7. Nach dem Flashen
+
+1. Prüfen Sie, ob **Abgeschlossen** angezeigt wird.
+2. Warten Sie auf die Abschlussmeldung der Anwendung.
+3. Schalten Sie das Board sicher aus.
+4. Entfernen Sie FWDN oder stellen Sie die normale Verkabelung her.
+5. Schalten Sie das Board ein und prüfen Sie den Start des neuen Systems.
+
+Beachten Sie drei Regeln:
+
+1. Wählen Sie Board und Image sorgfältig.
+2. Trennen Sie während des Flashens niemals Strom oder Kabel.
+3. Prüfen Sie bei Fehlern alle angezeigten Punkte von oben nach unten.
+
 ---
 
 # Fehlerbehebung und Referenz
 
-## 7. Downloads, Wiederholungen und temporäre Dateien
+## 1. Downloads, Wiederholungen und temporäre Dateien
 
 Bei offiziellen Images führt TOPST Imager diese Schritte aus:
 
@@ -531,7 +559,7 @@ Manche behebbaren Flash-Fehler behalten das vorbereitete Paket vorübergehend, d
 
 Bietet ein Downloadfehler **Erneut versuchen** an, stellen Sie die Netzwerkverbindung wieder her und wählen Sie die Schaltfläche. Unterstützt der Server es, wird der Download fortgesetzt.
 
-## 8. Wenn ein Fehlerfenster erscheint
+## 2. Wenn ein Fehlerfenster erscheint
 
 Bekannte FWDN-Fehler werden sofort angezeigt. Lesen Sie bei einem Drei-Sekunden-Countdown die Meldung; danach kehrt die Anwendung zum erforderlichen Wiederherstellungsschritt zurück. Prüfen Sie die Punkte und wählen Sie **Bestätigen**.
 
@@ -582,7 +610,7 @@ Wählen Sie unter Linux zuerst einen Port. Verwenden Sie **Temporären Zugriff g
 
 Bei `Failed to write in eFlash` oder `Failed FWDN` beginnen Sie nach Meldung wieder mit dem ersten Einrichtungsschritt. Trennen Sie das Board nicht während eines laufenden Schreibvorgangs.
 
-## 9. Protokolldateien
+## 3. Protokolldateien
 
 Geben Sie bei Hilfsanfragen vollständige Fehlermeldung, Boardname, Image-Version, Betriebssystem und Protokolldatei an.
 
@@ -601,17 +629,3 @@ Windows-Protokollpfad:
 ```
 
 Verwenden Sie **App-Optionen → Community fragen** oder besuchen Sie die [TOPST-Community](https://community.topst.ai/).
-
-## 10. Nach dem Flashen
-
-1. Prüfen Sie, ob **Abgeschlossen** angezeigt wird.
-2. Warten Sie auf die Abschlussmeldung der Anwendung.
-3. Schalten Sie das Board sicher aus.
-4. Entfernen Sie FWDN oder stellen Sie die normale Verkabelung her.
-5. Schalten Sie das Board ein und prüfen Sie den Start des neuen Systems.
-
-Beachten Sie drei Regeln:
-
-1. Wählen Sie Board und Image sorgfältig.
-2. Trennen Sie während des Flashens niemals Strom oder Kabel.
-3. Prüfen Sie bei Fehlern alle angezeigten Punkte von oben nach unten.

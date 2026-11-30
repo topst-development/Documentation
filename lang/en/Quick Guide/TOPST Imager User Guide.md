@@ -285,6 +285,20 @@ A custom image is already on the computer, so the **Download** and **Extract** p
 
 ![TOPST Imager Custom ROM Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/TOPST%20Imager%20Custom%20ROM%20Flashing.png)
 
+## 7. After Flashing Completes
+
+1. Confirm that the **Complete** screen is visible.
+2. Wait until TOPST Imager says the operation is finished.
+3. Turn off the board safely.
+4. Disconnect the FWDN cable or reconnect the cables for normal use.
+5. Turn on the board and check that the new operating system starts.
+
+Remember these three rules:
+
+1. Select the board and image carefully.
+2. Never disconnect power or cables while flashing is active.
+3. When an error appears, check every listed item from top to bottom.
+
 ---
 
 # Linux
@@ -511,11 +525,25 @@ A custom image is already on the computer, so the **Download** and **Extract** p
 
 ![TOPST Imager Custom ROM Flashing](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/Linux/TOPST%20Imager%20Custom%20ROM%20Flashing.png)
 
+## 7. After Flashing Completes
+
+1. Confirm that the **Complete** screen is visible.
+2. Wait until TOPST Imager says the operation is finished.
+3. Turn off the board safely.
+4. Disconnect the FWDN cable or reconnect the cables for normal use.
+5. Turn on the board and check that the new operating system starts.
+
+Remember these three rules:
+
+1. Select the board and image carefully.
+2. Never disconnect power or cables while flashing is active.
+3. When an error appears, check every listed item from top to bottom.
+
 ---
 
 # Troubleshooting and Reference
 
-## 7. Downloads, Retries, and Temporary Files
+## 1. Downloads, Retries, and Temporary Files
 
 For an official image, TOPST Imager:
 
@@ -531,7 +559,7 @@ Some recoverable flashing errors keep the prepared package temporarily so you ca
 
 If a download error offers **Retry**, restore the network connection and select **Retry**. The app can resume the partial download when supported by the server.
 
-## 8. When an Error Window Appears
+## 2. When an Error Window Appears
 
 TOPST Imager detects known FWDN errors and immediately opens an error window. If the window shows a three-second countdown, read the message; after the countdown the app returns to the required recovery step. Select **Confirm** after checking the listed items.
 
@@ -582,7 +610,7 @@ On Linux, select the port first. Use **Grant Temporary Access** only if that but
 
 If the error says `Failed to write in eFlash` or `Failed FWDN`, follow the message and restart from the first flashing setup step. Do not disconnect the board while a write operation is still active.
 
-## 9. Log Files
+## 3. Log Files
 
 When requesting help, include the complete error message, board name, selected image version, operating system, and the log file.
 
@@ -601,17 +629,3 @@ Typical Linux log location:
 ```
 
 If you still need help, use **App Options → Ask the Community** or visit the [TOPST Community](https://community.topst.ai/).
-
-## 10. After Flashing Completes
-
-1. Confirm that the **Complete** screen is visible.
-2. Wait until TOPST Imager says the operation is finished.
-3. Turn off the board safely.
-4. Disconnect the FWDN cable or reconnect the cables for normal use.
-5. Turn on the board and check that the new operating system starts.
-
-Remember these three rules:
-
-1. Select the board and image carefully.
-2. Never disconnect power or cables while flashing is active.
-3. When an error appears, check every listed item from top to bottom.
