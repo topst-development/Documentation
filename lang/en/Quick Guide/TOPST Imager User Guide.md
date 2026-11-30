@@ -187,7 +187,11 @@ AI-G uses three flashing setup steps.
 
 ### Step 1: Ethernet Setup
 
+**Before Setup: PC Network Setup Required**
+
 ![AI-G Ethernet adapter and network setup](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/TOPST%20Imager%20AI-G%20Ethernet%20Setup.png)
+
+> The adapter name and `192.0.2.10/24` address shown before setup are examples. For flashing, configure the adapter connected to AI-G as `192.168.0.8/24`.
 
 1. Open Windows network adapter settings (`Win + R`, enter `ncpa.cpl`) and open the IPv4 properties of the wired adapter connected to AI-G.
 2. Set the address to `192.168.0.8` and subnet mask to `255.255.255.0` (prefix `24`). Leave Gateway and DNS empty unless your network administrator specifies otherwise.
@@ -196,6 +200,10 @@ AI-G uses three flashing setup steps.
 5. When **PC Network Setup Complete** appears, select **Next**.
 
 TOPST Imager checks the adapter settings; it does not change or restore them. After using AI-G, restore your previous network settings yourself if needed.
+
+**After Setup: PC Network Setup Complete**
+
+![After Setup: PC Network Setup Complete](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/TOPST%20Imager%20AI-G%20Ethernet%20Setup%20Complete.png)
 
 ### Step 2: Boot Mode and COM Port
 
@@ -285,7 +293,7 @@ A custom image is already on the computer, so the **Download** and **Extract** p
 
 ### 1.1 Requirements
 
-Use the package built for your supported Ubuntu/Debian release on a **64-bit Intel/AMD PC (`x86_64` / `amd64`)**. The current release does not support 32-bit x86 or ARM.
+Use the package built for your supported Ubuntu/Debian release on a <strong>64-bit Intel/AMD PC (<code>x86_64</code> / <code>amd64</code>)</strong>. The current release does not support 32-bit x86 or ARM.
 
 The `.deb` package includes the Qt runtime, Linux FWDN tools, and supporting firmware. A separate Qt SDK or Qt Creator installation is not required. APT installs the required system dependencies:
 
@@ -297,22 +305,21 @@ The `.deb` package includes the Qt runtime, Linux FWDN tools, and supporting fir
 
 Log in at the PC's local graphical desktop. D3-G automatic USB access uses the active desktop session; an SSH login alone is insufficient. AI-G/VCP-G temporary-access authentication also needs a working system authentication agent.
 
-Start TOPST Imager and FWDN as your normal user. Administrator permission is used to install the package or, when required, to grant temporary AI-G/VCP-G serial-device access.
+Start TOPST Imager as your normal user. Administrator permission is used to install the package or, when required, to grant temporary AI-G/VCP-G serial-device access.
 
 ### 1.2 Installation
 
-Download the official `.deb` package for your supported OS. For **v0.9.0-b**, the Debian package version is **`0.9.0~b`** and the filename is `topst-imager_0.9.0~b_amd64.deb`.
+Use the official `.deb` package for your supported OS. For **v0.9.0-b**, the Debian package version is **`0.9.0~b`** and the filename is `topst-imager_0.9.0~b_amd64.deb`.
 
-Open a terminal in the download directory and run:
+Open a terminal and run:
 
 ```bash
-cd ~/Downloads
 sudo apt update
-sudo apt install ./topst-imager_0.9.0~b_amd64.deb
+sudo apt install topst-imager
 topst-imager
 ```
 
-Use the actual download directory and filename if they differ. Run the final `topst-imager` command **without `sudo`**; you can also launch TOPST Imager from the application menu.
+Run the final `topst-imager` command **without `sudo`**. You can also launch TOPST Imager from the application menu.
 
 The package installs the app under `/opt/topst-imager` and a launcher in `/usr/bin`. It also installs and reloads the D3-G USB access rule. After installation, reconnect the board's USB cable while logged in at the local desktop.
 
@@ -401,7 +408,11 @@ AI-G has three flashing setup steps.
 
 ### Step 1: Ethernet Setup
 
+**Before Setup: PC Network Setup Required**
+
 ![AI-G Ethernet setup on Linux](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/Linux/TOPST%20Imager%20AI-G%20Ethernet%20Setup.png)
+
+> The adapter name and `192.0.2.10/24` address shown before setup are examples. For flashing, configure the adapter connected to AI-G as `192.168.0.8/24`.
 
 TOPST Imager does not automatically change the Linux Ethernet address. Set it in the Linux network settings:
 
@@ -414,6 +425,10 @@ TOPST Imager does not automatically change the Linux Ethernet address. Set it in
 7. Apply the change, reconnect the wired connection, and return to TOPST Imager.
 
 Back in TOPST Imager, select the wired adapter connected to AI-G, select **Refresh** if needed, and select **Next** when **PC Network Setup Complete** appears. The app does not restore your network settings afterward.
+
+**After Setup: PC Network Setup Complete**
+
+![After Setup: PC Network Setup Complete](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/en/Linux/TOPST%20Imager%20AI-G%20Ethernet%20Setup%20Complete.png)
 
 ### Step 2: Boot Mode, COM Port, and Temporary Access
 

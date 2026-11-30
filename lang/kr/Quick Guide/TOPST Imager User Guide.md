@@ -187,7 +187,11 @@ AI-G 플래싱 설정은 3단계입니다.
 
 ### 1단계: Ethernet 설정
 
+**설정 전: PC 네트워크 설정 필요**
+
 ![AI-G Ethernet 어댑터 및 네트워크 설정](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/kr/TOPST%20Imager%20AI-G%20Ethernet%20Setup.png)
+
+> 설정 전 화면의 어댑터 이름과 `192.0.2.10/24` 주소는 설명용 예시입니다. 플래싱할 때는 AI-G에 연결한 어댑터를 `192.168.0.8/24`로 설정하세요.
 
 1. Windows 네트워크 어댑터 설정(`Win + R`에서 `ncpa.cpl` 입력)을 열고, AI-G에 연결된 유선 어댑터의 IPv4 속성을 엽니다.
 2. IP 주소를 `192.168.0.8`, 서브넷 마스크를 `255.255.255.0`(접두사 길이 `24`)으로 설정합니다. 네트워크 관리자의 별도 안내가 없다면 게이트웨이와 DNS는 비워 둡니다.
@@ -196,6 +200,10 @@ AI-G 플래싱 설정은 3단계입니다.
 5. **PC 네트워크 설정 완료**가 표시되면 **다음**을 선택합니다.
 
 TOPST Imager는 설정을 확인하며, 네트워크 주소를 변경하거나 복원하지 않습니다. AI-G 사용 후 필요하면 이전 네트워크 설정으로 직접 복원하세요.
+
+**설정 후: PC 네트워크 설정 완료**
+
+![설정 후: PC 네트워크 설정 완료](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/kr/TOPST%20Imager%20AI-G%20Ethernet%20Setup%20Complete.png)
 
 ### 2단계: 부트 모드 및 COM 포트
 
@@ -285,7 +293,7 @@ VCP-G 플래싱 설정은 2단계입니다.
 
 ### 1.1 요구 사항
 
-지원되는 Ubuntu/Debian 버전의 **64비트 Intel/AMD PC(`x86_64` / `amd64`)**용 패키지를 사용하세요. 현재 릴리스는 32비트 x86과 ARM을 지원하지 않습니다.
+지원되는 Ubuntu/Debian 버전의 <strong>64비트 Intel/AMD PC(<code>x86_64</code> / <code>amd64</code>)</strong>용 패키지를 사용하세요. 현재 릴리스는 32비트 x86과 ARM을 지원하지 않습니다.
 
 `.deb` 패키지에는 Qt 런타임, Linux FWDN 도구 및 지원 펌웨어가 포함됩니다. Qt SDK나 Qt Creator를 별도로 설치할 필요는 없습니다. APT가 다음 시스템 의존성을 설치합니다.
 
@@ -297,22 +305,21 @@ VCP-G 플래싱 설정은 2단계입니다.
 
 PC의 로컬 그래픽 데스크톱에 로그인하세요. D3-G의 자동 USB 권한은 활성 데스크톱 세션을 사용하므로 SSH 로그인만으로는 부여되지 않습니다. AI-G·VCP-G 임시 권한 인증에도 실행 중인 시스템 인증 에이전트가 필요합니다.
 
-TOPST Imager와 FWDN은 일반 사용자로 실행하세요. 관리자 권한은 패키지 설치 또는 필요한 경우 AI-G·VCP-G 시리얼 장치의 임시 권한 설정에 사용됩니다.
+TOPST Imager는 일반 사용자로 실행하세요. 관리자 권한은 패키지 설치 또는 필요한 경우 AI-G·VCP-G 시리얼 장치의 임시 권한 설정에 사용됩니다.
 
 ### 1.2 설치
 
-사용하는 OS를 지원하는 공식 `.deb` 패키지를 다운로드합니다. **v0.9.0-b**의 Debian 패키지 버전은 **`0.9.0~b`**이며 파일 이름은 `topst-imager_0.9.0~b_amd64.deb`입니다.
+사용하는 OS를 지원하는 공식 `.deb` 패키지를 사용합니다. **v0.9.0-b**의 Debian 패키지 버전은 **`0.9.0~b`**이며 파일 이름은 `topst-imager_0.9.0~b_amd64.deb`입니다.
 
-다운로드 폴더에서 터미널을 열고 다음 명령을 실행합니다.
+터미널을 열고 다음 명령을 실행합니다.
 
 ```bash
-cd ~/Downloads
 sudo apt update
-sudo apt install ./topst-imager_0.9.0~b_amd64.deb
+sudo apt install topst-imager
 topst-imager
 ```
 
-다운로드 폴더나 파일 이름이 다르면 실제 경로에 맞게 변경하세요. 마지막 `topst-imager` 명령은 **`sudo` 없이** 실행합니다. 앱 메뉴에서도 TOPST Imager를 시작할 수 있습니다.
+마지막 `topst-imager` 명령은 **`sudo` 없이** 실행합니다. 앱 메뉴에서도 TOPST Imager를 시작할 수 있습니다.
 
 패키지는 `/opt/topst-imager`에 앱을 설치하고 `/usr/bin`에 실행 명령을 추가합니다. D3-G USB 접근 규칙도 설치하고 다시 불러옵니다. 설치 후 로컬 데스크톱에 로그인한 상태에서 보드의 USB 케이블을 다시 연결하세요.
 
@@ -401,7 +408,11 @@ AI-G 플래싱 설정은 3단계입니다.
 
 ### 1단계: Ethernet 설정
 
+**설정 전: PC 네트워크 설정 필요**
+
 ![Linux의 AI-G Ethernet 설정](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/kr/Linux/TOPST%20Imager%20AI-G%20Ethernet%20Setup.png)
+
+> 설정 전 화면의 어댑터 이름과 `192.0.2.10/24` 주소는 설명용 예시입니다. 플래싱할 때는 AI-G에 연결한 어댑터를 `192.168.0.8/24`로 설정하세요.
 
 TOPST Imager는 Linux Ethernet 주소를 자동 변경하지 않습니다. Linux 네트워크 설정에서 지정하세요.
 
@@ -414,6 +425,10 @@ TOPST Imager는 Linux Ethernet 주소를 자동 변경하지 않습니다. Linux
 7. 변경을 적용하고 유선 연결을 다시 연결한 다음 TOPST Imager로 돌아옵니다.
 
 TOPST Imager로 돌아와 AI-G에 연결된 유선 어댑터를 선택하고, 필요하면 **새로 고침**을 누릅니다. **PC 네트워크 설정 완료**가 표시되면 **다음**을 선택하세요. 앱은 사용 후 네트워크 설정을 복원하지 않습니다.
+
+**설정 후: PC 네트워크 설정 완료**
+
+![설정 후: PC 네트워크 설정 완료](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/kr/Linux/TOPST%20Imager%20AI-G%20Ethernet%20Setup%20Complete.png)
 
 ### 2단계: 부트 모드, COM 포트 및 임시 접근
 

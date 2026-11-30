@@ -187,7 +187,11 @@ AI-G の書き込み設定は 3 ステップです。
 
 ### ステップ 1: Ethernet の設定
 
+**設定前：PCネットワーク設定が必要**
+
 ![AI-G の Ethernet アダプターとネットワーク設定](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/TOPST%20Imager%20AI-G%20Ethernet%20Setup.png)
+
+> 設定前の画面にあるアダプター名と`192.0.2.10/24`は説明用の例です。フラッシング時はAI-Gに接続したアダプターを`192.168.0.8/24`に設定してください。
 
 1. Windows のネットワークアダプター設定（`Win + R` で `ncpa.cpl` を入力）を開き、AI-G に接続した有線アダプターの IPv4 プロパティを開きます。
 2. IP アドレスを `192.168.0.8`、サブネットマスクを `255.255.255.0`（プレフィックス `24`）に設定します。管理者から指定がなければゲートウェイと DNS は空欄にします。
@@ -196,6 +200,10 @@ AI-G の書き込み設定は 3 ステップです。
 5. **PCネットワーク設定完了** と表示されたら **次へ** を選択します。
 
 TOPST Imager は設定を確認するだけで、IP アドレスの変更や復元は行いません。AI-G の使用後、必要に応じて元のネットワーク設定に手動で戻してください。
+
+**設定後：PCネットワーク設定完了**
+
+![設定後：PCネットワーク設定完了](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/TOPST%20Imager%20AI-G%20Ethernet%20Setup%20Complete.png)
 
 ### ステップ 2: ブートモードと COM ポート
 
@@ -285,7 +293,7 @@ VCP-G の書き込み設定は 2 ステップです。
 
 ### 1.1 必要な環境
 
-対応する Ubuntu/Debian バージョンの **64 ビット Intel/AMD PC（`x86_64` / `amd64`）**用パッケージを使用してください。32 ビット x86 と ARM は非対応です。
+対応する Ubuntu/Debian バージョンの <strong>64 ビット Intel/AMD PC（<code>x86_64</code> / <code>amd64</code>）</strong>用パッケージを使用してください。32 ビット x86 と ARM は非対応です。
 
 `.deb` には Qt ランタイム、Linux 用 FWDN と関連ファームウェアが含まれます。Qt SDK や Qt Creator の別途インストールは不要です。必要なシステム依存関係は APT がインストールします。
 
@@ -297,22 +305,21 @@ VCP-G の書き込み設定は 2 ステップです。
 
 PC のローカル GUI デスクトップにログインしてください。D3-G の自動 USB アクセスにはアクティブなデスクトップセッションが必要で、SSH ログインだけでは権限が付与されません。AI-G/VCP-G の一時アクセス認証にはシステム認証エージェントも必要です。
 
-アプリと FWDN は通常のユーザーとして実行します。管理者権限はパッケージのインストールと、必要な場合の AI-G/VCP-G 一時シリアルアクセスに使用します。
+TOPST Imager は通常のユーザーとして実行します。管理者権限はパッケージのインストールと、必要な場合の AI-G/VCP-G 一時シリアルアクセスに使用します。
 
 ### 1.2 インストール
 
-利用する OS に対応した公式 `.deb` をダウンロードします。**v0.9.0-b** の Debian バージョンは **`0.9.0~b`**、ファイル名は `topst-imager_0.9.0~b_amd64.deb` です。
+利用する OS に対応した公式 `.deb` パッケージを使用します。**v0.9.0-b** の Debian バージョンは **`0.9.0~b`**、ファイル名は `topst-imager_0.9.0~b_amd64.deb` です。
 
-ダウンロード先で端末を開き、次を実行します。
+ターミナルを開き、次のコマンドを実行します。
 
 ```bash
-cd ~/Downloads
 sudo apt update
-sudo apt install ./topst-imager_0.9.0~b_amd64.deb
+sudo apt install topst-imager
 topst-imager
 ```
 
-ダウンロード先やファイル名が異なる場合は実際の名前に置き換えてください。最後の `topst-imager` は **`sudo` を付けずに**実行します。アプリケーションメニューからも起動できます。
+最後の `topst-imager` コマンドは **`sudo` を付けずに** 実行します。アプリメニューからも TOPST Imager を起動できます。
 
 パッケージはアプリを `/opt/topst-imager`、起動コマンドを `/usr/bin` に配置し、D3-G 用 USB アクセスルールをインストールして再読み込みします。インストール後、ローカルデスクトップにログインした状態で USB を接続し直してください。
 
@@ -401,7 +408,11 @@ PC のローカルデスクトップにログインし、D3-G を 1 台だけ接
 
 ### ステップ 1: Ethernet の設定
 
+**設定前：PCネットワーク設定が必要**
+
 ![Linux の AI-G Ethernet 設定](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/Linux/TOPST%20Imager%20AI-G%20Ethernet%20Setup.png)
+
+> 設定前の画面にあるアダプター名と`192.0.2.10/24`は説明用の例です。フラッシング時はAI-Gに接続したアダプターを`192.168.0.8/24`に設定してください。
 
 アドレスは自動変更されません。Linux のネットワーク設定で指定します。
 
@@ -414,6 +425,10 @@ PC のローカルデスクトップにログインし、D3-G を 1 台だけ接
 7. 適用し、有線接続を再接続して TOPST Imager に戻ります。
 
 TOPST Imager に戻り、AI-G に接続した有線アダプターを選択します。必要なら **更新** を押し、ネットワーク設定完了後に **次へ** を選択してください。アプリは使用後の設定復元を行いません。
+
+**設定後：PCネットワーク設定完了**
+
+![設定後：PCネットワーク設定完了](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/jp/Linux/TOPST%20Imager%20AI-G%20Ethernet%20Setup%20Complete.png)
 
 ### ステップ 2: ブートモード、COM ポート、一時アクセス
 

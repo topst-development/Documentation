@@ -30,7 +30,9 @@ static QObject *backend(QQmlEngine &engine, const char *name, const QByteArray &
 int main(int argc, char **argv) {
     QGuiApplication app(argc, argv);
     app.setApplicationVersion("0.9.0-b");
-    if (argc != 4) qFatal("Usage: guide-capture SOURCE OUTPUT IMAGES.rcc");
+    const bool ethernetOnly = argc == 5 && QByteArray(argv[4]) == "--ethernet-only";
+    if (argc != 4 && !ethernetOnly)
+        qFatal("Usage: guide-capture SOURCE OUTPUT IMAGES.rcc [--ethernet-only]");
     const QString source = QString::fromLocal8Bit(argv[1]);
     const QString output = QString::fromLocal8Bit(argv[2]);
     if (!QResource::registerResource(QString::fromLocal8Bit(argv[3]))) qFatal("Resource registration failed");
@@ -58,7 +60,7 @@ int main(int argc, char **argv) {
             function cancel() {} function retryLastOperation() {} function preparePackage() { throw new Error('Documentation capture cannot download'); }
             signal packageReady(string deviceId, string workDirectory, string imageFileName); signal preparationFailed(string message)
         )");
-        backend(engine, "DeviceManager", "property var connectedDeviceIds: ['d3-g','ai-g','vcp-g']; property string errorString: ''; function refresh() {}");
+        QObject *deviceManager = backend(engine, "DeviceManager", "property var connectedDeviceIds: ['d3-g','ai-g','vcp-g']; property string errorString: ''; function refresh() {}");
         const QByteArray port =
 #ifdef Q_OS_WIN
             "COM3";
@@ -75,7 +77,7 @@ int main(int argc, char **argv) {
         )";
         for (const auto name : {"SerialPortManager", "D3UsbAccess"})
             backend(engine, name, access + "property string selectedPortNumber: '"+port+"'; property var ports: [{label: 'USB Serial Port ("+port+")', number: '"+port+"'}]");
-        backend(engine, "AiNetworkManager", "property bool ready: true; property bool networkConfigured: true; property var adapters: []; property int selectedAdapterPosition: 0; function refresh() {} function selectAdapterAt(i) {}");
+        QObject *network = backend(engine, "AiNetworkManager", "property bool ready: true; property bool networkConfigured: true; property var adapters: []; property int selectedAdapterPosition: 0; function refresh() {} function selectAdapterAt(i) {}");
         backend(engine, "DriverInstaller", "property bool available: true; property bool busy: false; property string errorString: ''; property string statusMessage: ''; function installVtcDriver() { throw new Error('Documentation capture cannot install drivers'); } signal installationFinished(bool success, string message)");
         backend(engine, "AppSupport", "property string logFilePath: ''; function copyText(t) {} function openCommunity() {} function openLogFolder() {} function openUserGuide() {}");
         backend(engine, "LocalImageManager", "function inspectImage(p) { return ({valid:false}); }");
@@ -84,7 +86,11 @@ int main(int argc, char **argv) {
         auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());
         window->setProperty("darkMode", false);
         const QString directory = output + "/" + locales[locale]; QDir().mkpath(directory);
-        for (const QString scenario : {"D3-G Flashing", "AI-G Boot Mode and COM Port", "AI-G Flashing", "VCP-G Flashing", "Custom FAI Flashing", "Custom ROM Flashing"}) {
+        const QStringList ethernetScenarios = {"AI-G Ethernet Setup", "AI-G Ethernet Setup Complete"};
+        const QStringList scenarios = ethernetOnly ? ethernetScenarios : QStringList{
+            "D3-G Flashing", "AI-G Boot Mode and COM Port", "AI-G Flashing", "VCP-G Flashing",
+            "Custom FAI Flashing", "Custom ROM Flashing", "AI-G Ethernet Setup", "AI-G Ethernet Setup Complete"};
+        for (const QString &scenario : scenarios) {
             QString id = scenario.startsWith("AI") ? "ai-g" : scenario.startsWith("VCP") || scenario.contains("ROM") ? "vcp-g" : "d3-g";
             int index = 0; while (index < devices.size() && devices[index].toObject()["device_id"].toString() != id) ++index;
             if (index == devices.size()) qFatal("Board is missing from the OS catalog");
@@ -98,16 +104,52 @@ int main(int argc, char **argv) {
             window->setProperty("customImageInfo", info);
             window->setProperty("currentStep", 3);
             const bool connection = scenario.contains("Boot Mode");
-            window->setProperty("flashSetupStep", connection ? 2 : window->property("selectedDeviceFlashStepCount").toInt());
-            flasher->setProperty("busy", !connection);
+            const bool ethernet = ethernetScenarios.contains(scenario);
+            const bool configured = scenario.endsWith("Complete");
+            if (ethernet) {
+                // Synthetic documentation values only: never enumerate real adapters.
+                const QString ip = configured ? "192.168.0.8/24" : "192.0.2.10/24";
+                const QVariantMap adapter{{"interface_index",1},{"name","Ethernet"},
+                    {"description","Ethernet"},{"ipv4",ip},{"label","Ethernet "+QString(QChar(0x00b7))+" "+ip}};
+                network->setProperty("adapters", QVariantList{adapter});
+                network->setProperty("networkConfigured", configured);
+                network->setProperty("ready", configured);
+                deviceManager->setProperty("connectedDeviceIds", QVariantList{});
+            }
+            window->setProperty("flashSetupStep", ethernet ? 1 : connection ? 2 : window->property("selectedDeviceFlashStepCount").toInt());
+            flasher->setProperty("busy", !connection && !ethernet);
             settle();
+            if (ethernet && (window->property("simulatedAiGConnected").toBool()
+                    || network->property("networkConfigured").toBool() != configured))
+                qFatal("Ethernet example state does not match the requested scenario");
             QImage screenshot = window->grabWindow();
             if (screenshot.isNull()) qFatal("Window capture failed");
             QPainter painter(&screenshot);
             painter.setRenderHint(QPainter::Antialiasing);
             painter.setPen(QPen(QColor("#e53935"), 3));
+            QList<QRectF> boxes;
             QRectF box;
-            if (connection) {
+            if (ethernet) {
+                QQuickItem *selector = nullptr, *address = nullptr, *state = nullptr;
+                QVariant translated;
+                QMetaObject::invokeMethod(window, "t", Q_RETURN_ARG(QVariant, translated),
+                    Q_ARG(QVariant, configured ? "networkComplete" : "networkRequired"));
+                for (auto *item : window->findChildren<QQuickItem *>()) {
+                    if (!item->isVisible()) continue;
+                    if (item->property("textRole").toString() == "label"
+                            && item->property("displayText").toString().startsWith("Ethernet ")) selector = item;
+                    const QString text = item->property("text").toString();
+                    if (text == "192.168.0.8 / 255.255.255.0") address = item->parentItem()->parentItem();
+                    if (text == translated.toString()) state = item->parentItem();
+                }
+                if (!selector || !address || !state) qFatal("Ethernet example controls not found");
+                for (auto *item : {selector,address,state})
+                    boxes.append(QRectF(item->mapToScene(QPointF()),item->size()).adjusted(-3,-3,3,3));
+                auto *next = window->findChild<QQuickItem *>("aiNetworkNextButton");
+                if (!next || next->isVisible() != configured) qFatal("Ethernet Next button state is incorrect");
+                if (configured)
+                    boxes.append(QRectF(next->mapToScene(QPointF()),next->size()).adjusted(-3,-3,3,3));
+            } else if (connection) {
                 auto *item = window->findChild<QQuickItem *>("aiSerialPortBox");
                 if (!item) qFatal("COM selector not found");
                 box = QRectF(item->mapToScene(QPointF()), item->size()).adjusted(-4,-4,4,4);
@@ -117,11 +159,16 @@ int main(int argc, char **argv) {
                 const QPointF pos = item->mapToScene(QPointF());
                 box = QRectF(pos.x()-8,pos.y()-28,item->width()+16,item->height()+38);
             }
-            painter.drawRect(box);
-            const QPointF badge(box.left()-12, box.top()-12);
-            painter.setBrush(QColor("#e53935")); painter.setPen(Qt::NoPen); painter.drawEllipse(badge,15,15);
-            painter.setPen(Qt::white); QFont font("Arial",13,QFont::Bold); painter.setFont(font);
-            painter.drawText(QRectF(badge.x()-15,badge.y()-15,30,30),Qt::AlignCenter,"1");
+            if (!ethernet) boxes.append(box);
+            for (const auto &frame : boxes) painter.drawRect(frame);
+            int number = 1;
+            for (const auto &frame : boxes) {
+                const QPointF badge = ethernet ? QPointF(frame.left()-17,frame.center().y())
+                                               : QPointF(frame.left()-12,frame.top()-12);
+                painter.setBrush(QColor("#e53935")); painter.setPen(Qt::NoPen); painter.drawEllipse(badge,15,15);
+                painter.setPen(Qt::white); QFont font("Arial",13,QFont::Bold); painter.setFont(font);
+                painter.drawText(QRectF(badge.x()-15,badge.y()-15,30,30),Qt::AlignCenter,QString::number(number++));
+            }
             painter.end();
             const QString path = directory+"/TOPST Imager "+scenario+".png";
             if (!screenshot.save(path)) qFatal("Save failed");

@@ -187,7 +187,11 @@ Die Einrichtung besteht aus drei Schritten.
 
 ### Schritt 1: Ethernet einrichten
 
+**Vor der Einrichtung: PC-Netzwerkeinrichtung erforderlich**
+
 ![Ethernet-Adapter und Netzwerkeinrichtung für AI-G](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/de/TOPST%20Imager%20AI-G%20Ethernet%20Setup.png)
+
+> Adaptername und Adresse `192.0.2.10/24` im Bild vor der Einrichtung sind Beispiele. Stellen Sie den mit AI-G verbundenen Adapter zum Flashen auf `192.168.0.8/24` ein.
 
 1. Öffnen Sie die Windows-Netzwerkadaptereinstellungen (`Win + R`, dann `ncpa.cpl`) und die IPv4-Eigenschaften des mit AI-G verbundenen kabelgebundenen Adapters.
 2. Stellen Sie die IP-Adresse `192.168.0.8` und die Subnetzmaske `255.255.255.0` (Präfix `24`) ein. Lassen Sie Gateway und DNS leer, sofern Ihre Netzwerkverwaltung nichts anderes vorgibt.
@@ -196,6 +200,10 @@ Die Einrichtung besteht aus drei Schritten.
 5. Sobald **PC-Netzwerkeinrichtung abgeschlossen** erscheint, wählen Sie **Weiter**.
 
 TOPST Imager prüft die Einstellungen, ändert sie aber nicht und stellt sie auch nicht wieder her. Stellen Sie nach der Nutzung von AI-G bei Bedarf Ihre vorherigen Netzwerkeinstellungen selbst wieder her.
+
+**Nach der Einrichtung: PC-Netzwerkeinrichtung abgeschlossen**
+
+![Nach der Einrichtung: PC-Netzwerkeinrichtung abgeschlossen](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/de/TOPST%20Imager%20AI-G%20Ethernet%20Setup%20Complete.png)
 
 ### Schritt 2: Bootmodus und COM-Port
 
@@ -285,7 +293,7 @@ Da die Datei lokal vorliegt, sind **Download** und **Entpacken** ausgeblendet. D
 
 ### 1.1 Voraussetzungen
 
-Verwenden Sie das Paket für Ihre unterstützte Ubuntu-/Debian-Version auf einem **64-Bit-Intel-/AMD-PC (`x86_64` / `amd64`)**. 32-Bit-x86 und ARM werden nicht unterstützt.
+Verwenden Sie das Paket für Ihre unterstützte Ubuntu-/Debian-Version auf einem <strong>64-Bit-Intel-/AMD-PC (<code>x86_64</code> / <code>amd64</code>)</strong>. 32-Bit-x86 und ARM werden nicht unterstützt.
 
 Das `.deb` enthält die Qt-Laufzeit, Linux-FWDN-Werkzeuge und zugehörige Firmware. Qt SDK und Qt Creator müssen nicht zusätzlich installiert werden. APT installiert die erforderlichen Systemabhängigkeiten:
 
@@ -297,22 +305,21 @@ Das `.deb` enthält die Qt-Laufzeit, Linux-FWDN-Werkzeuge und zugehörige Firmwa
 
 Melden Sie sich am lokalen grafischen Desktop des PCs an. Der automatische D3-G-USB-Zugriff benötigt eine aktive Desktopsitzung; eine reine SSH-Anmeldung reicht nicht. Für die temporäre Zugriffsbestätigung bei AI-G/VCP-G muss außerdem ein System-Authentifizierungsagent laufen.
 
-Starten Sie TOPST Imager und FWDN als normaler Benutzer. Administratorrechte werden für die Paketinstallation und bei Bedarf für den temporären seriellen Zugriff auf AI-G/VCP-G verwendet.
+Starten Sie TOPST Imager als normaler Benutzer. Administratorrechte werden für die Paketinstallation und bei Bedarf für den temporären seriellen Zugriff auf AI-G/VCP-G verwendet.
 
 ### 1.2 Installation
 
-Laden Sie das offizielle `.deb` für Ihr unterstütztes Betriebssystem herunter. Für **v0.9.0-b** lautet die Debian-Paketversion **`0.9.0~b`** und der Dateiname `topst-imager_0.9.0~b_amd64.deb`.
+Verwenden Sie das offizielle `.deb`-Paket für Ihr unterstütztes Betriebssystem. Für **v0.9.0-b** lautet die Debian-Paketversion **`0.9.0~b`** und der Dateiname `topst-imager_0.9.0~b_amd64.deb`.
 
-Öffnen Sie ein Terminal im Downloadordner und führen Sie Folgendes aus:
+Öffnen Sie ein Terminal und führen Sie folgende Befehle aus:
 
 ```bash
-cd ~/Downloads
 sudo apt update
-sudo apt install ./topst-imager_0.9.0~b_amd64.deb
+sudo apt install topst-imager
 topst-imager
 ```
 
-Passen Sie Ordner und Dateinamen an den tatsächlichen Download an. Führen Sie den letzten Befehl `topst-imager` **ohne `sudo`** aus. Ein Start über das Anwendungsmenü ist ebenfalls möglich.
+Führen Sie den letzten Befehl `topst-imager` **ohne `sudo`** aus. Sie können TOPST Imager auch über das Anwendungsmenü starten.
 
 Das Paket installiert die Anwendung unter `/opt/topst-imager`, den Startbefehl unter `/usr/bin` sowie die D3-G-USB-Zugriffsregel und lädt diese neu. Verbinden Sie nach der Installation USB erneut, während Sie am lokalen Desktop angemeldet sind.
 
@@ -401,7 +408,11 @@ Die Einrichtung besteht aus drei Schritten.
 
 ### Schritt 1: Ethernet einrichten
 
+**Vor der Einrichtung: PC-Netzwerkeinrichtung erforderlich**
+
 ![AI-G-Ethernet-Einrichtung unter Linux](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/de/Linux/TOPST%20Imager%20AI-G%20Ethernet%20Setup.png)
+
+> Adaptername und Adresse `192.0.2.10/24` im Bild vor der Einrichtung sind Beispiele. Stellen Sie den mit AI-G verbundenen Adapter zum Flashen auf `192.168.0.8/24` ein.
 
 Die Linux-Ethernet-Adresse wird nicht automatisch geändert. Richten Sie sie in den Netzwerkeinstellungen ein:
 
@@ -414,6 +425,10 @@ Die Linux-Ethernet-Adresse wird nicht automatisch geändert. Richten Sie sie in 
 7. Übernehmen Sie die Änderung, verbinden Sie das Kabelnetz erneut und kehren Sie zur Anwendung zurück.
 
 Wählen Sie nach der Rückkehr zu TOPST Imager den mit AI-G verbundenen kabelgebundenen Adapter, bei Bedarf **Aktualisieren**, und nach abgeschlossener PC-Netzwerkeinrichtung **Weiter**. Die Anwendung stellt Ihre Netzwerkeinstellungen anschließend nicht wieder her.
+
+**Nach der Einrichtung: PC-Netzwerkeinrichtung abgeschlossen**
+
+![Nach der Einrichtung: PC-Netzwerkeinrichtung abgeschlossen](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/de/Linux/TOPST%20Imager%20AI-G%20Ethernet%20Setup%20Complete.png)
 
 ### Schritt 2: Bootmodus, COM-Port und temporärer Zugriff
 

@@ -23,8 +23,16 @@ the required language fonts are installed. Use light theme and 100% scaling.
 For Thai, install a Thai font or use FONTCONFIG_FILE to include a local font
 directory before launching the renderer. Font files are not part of this repo.
 
-The output includes six 910x610 PNGs for each of seven locales. Copy the native
+The output includes eight 910x610 PNGs for each of seven locales. Copy the native
 Windows output into Assets/Quick Guide/TOPST Imager/<locale>/ and Linux output
 into Assets/Quick Guide/TOPST Imager/<locale>/Linux/.
 
 These are UI illustrations, not evidence that physical flashing was tested.
+
+Ethernet examples use inert adapter data rather than reading host addresses.
+The setup-required example shows 192.0.2.10/24; the completed example shows
+192.168.0.8/24, the address required for flashing. The state indicator and Next
+button are checked against the requested example state before capture.
+
+To render only the two Ethernet examples, add --ethernet-only:
+  guide-capture <application source directory> <output directory> images.rcc --ethernet-only

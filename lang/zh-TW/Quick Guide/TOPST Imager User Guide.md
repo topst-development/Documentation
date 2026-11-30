@@ -187,7 +187,11 @@ AI-G 燒錄設定分為三步。
 
 ### 步驟 1：設定乙太網路
 
+**設定前：需要設定PC網路**
+
 ![AI-G 乙太網路介面卡與網路設定](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/TOPST%20Imager%20AI-G%20Ethernet%20Setup.png)
+
+> 設定前畫面中的介面卡名稱與`192.0.2.10/24`位址僅供說明。燒錄時，請將連接AI-G的介面卡設為`192.168.0.8/24`。
 
 1. 開啟 Windows 網路介面卡設定（按 `Win + R` 輸入 `ncpa.cpl`），開啟連接 AI-G 的有線介面卡之 IPv4 內容。
 2. 將 IP 位址設為 `192.168.0.8`、子網路遮罩設為 `255.255.255.0`（前綴長度 `24`）。除非網路管理員另有指示，否則閘道與 DNS 留空。
@@ -196,6 +200,10 @@ AI-G 燒錄設定分為三步。
 5. 顯示 **PC網路設定完成** 後，選取 **下一步**。
 
 TOPST Imager 僅檢查設定，不會變更或還原網路位址。使用 AI-G 後，如有需要，請自行還原原本的網路設定。
+
+**設定後：PC網路設定完成**
+
+![設定後：PC網路設定完成](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/TOPST%20Imager%20AI-G%20Ethernet%20Setup%20Complete.png)
 
 ### 步驟 2：開機模式與 COM 連接埠
 
@@ -285,7 +293,7 @@ VCP-G 燒錄設定分為兩步。
 
 ### 1.1 系統需求
 
-請使用適用於受支援 Ubuntu/Debian 版本的 **64 位元 Intel/AMD PC（`x86_64` / `amd64`）** 套件。目前不支援 32 位元 x86 與 ARM。
+請使用適用於受支援 Ubuntu/Debian 版本的 <strong>64 位元 Intel/AMD PC（<code>x86_64</code> / <code>amd64</code>）</strong> 套件。目前不支援 32 位元 x86 與 ARM。
 
 `.deb` 包含 Qt 執行階段、Linux FWDN 工具與配套韌體，不必另外安裝 Qt SDK 或 Qt Creator。APT 會安裝必要的系統相依套件：
 
@@ -297,22 +305,21 @@ VCP-G 燒錄設定分為兩步。
 
 請登入 PC 的本機圖形桌面。D3-G 自動 USB 權限使用作用中的桌面工作階段，僅以 SSH 登入無法取得此權限。AI-G/VCP-G 的暫時存取驗證也需要運作中的系統驗證代理程式。
 
-請以一般使用者執行 TOPST Imager 與 FWDN。管理員權限僅用於安裝套件，以及需要時授予 AI-G/VCP-G 暫時序列裝置權限。
+請以一般使用者執行 TOPST Imager。管理員權限僅用於安裝套件，以及需要時授予 AI-G/VCP-G 暫時序列裝置權限。
 
 ### 1.2 安裝
 
-下載適用於目前受支援 OS 的官方 `.deb`。**v0.9.0-b** 對應的 Debian 套件版本為 **`0.9.0~b`**，檔名為 `topst-imager_0.9.0~b_amd64.deb`。
+請使用適用於目前受支援 OS 的官方 `.deb` 套件。**v0.9.0-b** 對應的 Debian 套件版本為 **`0.9.0~b`**，檔名為 `topst-imager_0.9.0~b_amd64.deb`。
 
-在下載資料夾開啟終端機並執行：
+開啟終端機並執行以下指令：
 
 ```bash
-cd ~/Downloads
 sudo apt update
-sudo apt install ./topst-imager_0.9.0~b_amd64.deb
+sudo apt install topst-imager
 topst-imager
 ```
 
-若資料夾或檔名不同，請改用實際名稱。最後的 `topst-imager` 指令應**不加 `sudo`**執行，也可從應用程式選單啟動。
+執行最後的 `topst-imager` 指令時 **不要使用 `sudo`**。也可以從應用程式選單啟動 TOPST Imager。
 
 套件將應用程式安裝到 `/opt/topst-imager`，並在 `/usr/bin` 加入啟動指令，同時安裝並重新載入 D3-G USB 存取規則。安裝後，請在已登入本機桌面的狀態下重新連接 USB。
 
@@ -401,7 +408,11 @@ AI-G 燒錄設定分為三步。
 
 ### 步驟 1：設定乙太網路
 
+**設定前：需要設定PC網路**
+
 ![Linux 上的 AI-G 乙太網路設定](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/Linux/TOPST%20Imager%20AI-G%20Ethernet%20Setup.png)
+
+> 設定前畫面中的介面卡名稱與`192.0.2.10/24`位址僅供說明。燒錄時，請將連接AI-G的介面卡設為`192.168.0.8/24`。
 
 Linux 乙太網路位址不會自動變更，請在網路設定中指定：
 
@@ -414,6 +425,10 @@ Linux 乙太網路位址不會自動變更，請在網路設定中指定：
 7. 套用變更，重新連接有線網路，返回 TOPST Imager。
 
 返回 TOPST Imager，選取連接 AI-G 的有線介面卡，必要時選取 **重新整理**；顯示 **PC網路設定完成** 後選取 **下一步**。應用程式不會在使用後還原網路設定。
+
+**設定後：PC網路設定完成**
+
+![設定後：PC網路設定完成](https://raw.githubusercontent.com/topst-development/Documentation/refs/heads/main/Assets/Quick%20Guide/TOPST%20Imager/zh-TW/Linux/TOPST%20Imager%20AI-G%20Ethernet%20Setup%20Complete.png)
 
 ### 步驟 2：開機模式、COM 連接埠與暫時存取
 
