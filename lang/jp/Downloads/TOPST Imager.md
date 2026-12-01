@@ -45,3 +45,7 @@ PPA の登録は PC ごとに初回のみ行います。`add-apt-repository` が
 ## インストールと使用方法
 
 [TOPST Imager ユーザーガイド](https://topst.ai/tech/docs?page=Quick+Guide/TOPST+Imager+User+Guide.md)
+
+## GitHub リポジトリ
+
+ソースコードとビルド手順は、[TOPST Imager の GitHub リポジトリ](https://github.com/topst-development/topst-imager)で確認できます。

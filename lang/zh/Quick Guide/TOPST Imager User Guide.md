@@ -2,7 +2,7 @@
 
 > **适用版本：** 本指南适用于 TOPST Imager **v0.9.0-b（测试版）**。
 
-> [TOPST Imager 下载](https://topst.ai/tech/docs?page=Downloads/TOPST+Imager.md)
+> [TOPST Imager 下载](https://topst.ai/tech/docs?page=Downloads/TOPST+Imager.md) | [GitHub 仓库](https://github.com/topst-development/topst-imager)
 
 TOPST Imager 用于在 TOPST 开发板上安装操作系统或固件。无需编程或电子知识。请保持本指南打开，并逐个画面操作。
 

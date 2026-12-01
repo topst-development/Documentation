@@ -2,7 +2,7 @@
 
 > **Version:** Dieses Handbuch beschreibt TOPST Imager **v0.9.0-b (Beta)**.
 
-> [TOPST Imager Downloads](https://topst.ai/tech/docs?page=Downloads/TOPST+Imager.md)
+> [TOPST Imager Downloads](https://topst.ai/tech/docs?page=Downloads/TOPST+Imager.md) | [GitHub-Repository](https://github.com/topst-development/topst-imager)
 
 TOPST Imager installiert ein Betriebssystem oder eine Firmware auf einem TOPST-Board. Programmier- oder Elektronikkenntnisse sind nicht erforderlich. Lassen Sie diese Anleitung geöffnet und folgen Sie einem Bildschirm nach dem anderen.
 

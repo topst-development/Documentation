@@ -2,7 +2,7 @@
 
 > **기준 버전:** 이 가이드는 TOPST Imager **v0.9.0-b(베타)** 기준입니다.
 
-> [TOPST Imager 다운로드](https://topst.ai/tech/docs?page=Downloads/TOPST+Imager.md)
+> [TOPST Imager 다운로드](https://topst.ai/tech/docs?page=Downloads/TOPST+Imager.md) | [GitHub 저장소](https://github.com/topst-development/topst-imager)
 
 TOPST Imager는 TOPST 보드에 운영체제 또는 펌웨어를 설치합니다. 프로그래밍이나 전자공학 지식은 필요하지 않습니다. 이 가이드를 열어 두고 화면을 하나씩 따라 진행하세요.
 

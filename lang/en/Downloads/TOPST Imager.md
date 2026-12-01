@@ -45,3 +45,7 @@ These checksums apply to the downloaded archives. The included `SHA256SUMS.txt` 
 ## Installation and usage
 
 [TOPST Imager User Guide](https://topst.ai/tech/docs?page=Quick+Guide/TOPST+Imager+User+Guide.md)
+
+## GitHub repository
+
+Source code and build instructions are available in the [TOPST Imager GitHub repository](https://github.com/topst-development/topst-imager).

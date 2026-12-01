@@ -45,3 +45,7 @@ topst-imager
 ## 安装与使用方法
 
 [TOPST Imager 用户指南](https://topst.ai/tech/docs?page=Quick+Guide/TOPST+Imager+User+Guide.md)
+
+## GitHub 仓库
+
+源代码和构建方法请参阅 [TOPST Imager GitHub 仓库](https://github.com/topst-development/topst-imager)。

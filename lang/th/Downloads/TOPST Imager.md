@@ -45,3 +45,7 @@ topst-imager
 ## การติดตั้งและการใช้งาน
 
 [คู่มือผู้ใช้ TOPST Imager](https://topst.ai/tech/docs?page=Quick+Guide/TOPST+Imager+User+Guide.md)
+
+## คลัง GitHub
+
+ดูซอร์สโค้ดและขั้นตอนการบิลด์ได้ที่ [คลัง GitHub ของ TOPST Imager](https://github.com/topst-development/topst-imager)

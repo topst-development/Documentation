@@ -2,7 +2,7 @@
 
 > **เวอร์ชันที่อ้างอิง:** คู่มือนี้สำหรับ TOPST Imager **v0.9.0-b (เบต้า)**
 
-> [ดาวน์โหลด TOPST Imager](https://topst.ai/tech/docs?page=Downloads/TOPST+Imager.md)
+> [ดาวน์โหลด TOPST Imager](https://topst.ai/tech/docs?page=Downloads/TOPST+Imager.md) | [คลัง GitHub](https://github.com/topst-development/topst-imager)
 
 TOPST Imager ใช้ติดตั้งระบบปฏิบัติการหรือเฟิร์มแวร์ลงบนบอร์ด TOPST ไม่จำเป็นต้องรู้การเขียนโปรแกรมหรืออิเล็กทรอนิกส์ เปิดคู่มือนี้ไว้และทำตามทีละหน้าจอ
 

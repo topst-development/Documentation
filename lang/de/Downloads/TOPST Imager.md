@@ -45,3 +45,7 @@ Diese Prüfsummen gelten für die heruntergeladenen Archive. Die enthaltene `SHA
 ## Installation und Verwendung
 
 [TOPST Imager Benutzerhandbuch](https://topst.ai/tech/docs?page=Quick+Guide/TOPST+Imager+User+Guide.md)
+
+## GitHub-Repository
+
+Quellcode und Build-Anleitungen finden Sie im [GitHub-Repository von TOPST Imager](https://github.com/topst-development/topst-imager).
