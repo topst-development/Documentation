@@ -325,9 +325,22 @@ VCP-G 烧录设置分为两步。
 
 ### 1.2 安装
 
-请使用适用于当前受支持 OS 的官方 `.deb` 软件包。**v0.9.0-b** 对应的 Debian 包版本为 **`0.9.0~b`**，文件名为 `topst-imager_0.9.0~b_amd64.deb`。
+**通过 Ubuntu PPA 安装**
+
+在 Ubuntu 22.04 / 24.04 / 26.04 LTS（`amd64`）上，可通过 [TOPST PPA](https://launchpad.net/~telechips-topst/+archive/ubuntu/topst-imager) 安装 TOPST Imager。打开终端并运行以下命令：
+
+```bash
+sudo add-apt-repository ppa:telechips-topst/topst-imager
+sudo apt update
+sudo apt install topst-imager
+topst-imager
+```
+
+每台 PC 只需注册一次 PPA。如果找不到 `add-apt-repository` 命令，请先运行 `sudo apt update` 和 `sudo apt install software-properties-common`，然后重试。PPA 适用于 Ubuntu；Debian 用户请安装下载的 `.deb` 软件包。
 
 **安装下载的软件包**
+
+请使用适用于当前受支持 OS 的官方 `.deb` 软件包。**v0.9.0-b** 对应的 Debian 包版本为 **`0.9.0~b`**，文件名为 `topst-imager_0.9.0~b_amd64.deb`。
 
 从[TOPST Imager 下载](https://topst.ai/tech/docs?page=Downloads/TOPST+Imager.md)下载 Linux tar.gz 并解压。在解压后的目录打开终端并运行以下命令：
 
@@ -335,16 +348,6 @@ VCP-G 烧录设置分为两步。
 sha256sum -c SHA256SUMS.txt
 sudo apt update
 sudo apt install ./topst-imager_0.9.0~b_amd64.deb
-topst-imager
-```
-
-**通过 APT 安装**
-
-打开终端并运行以下命令：
-
-```bash
-sudo apt update
-sudo apt install topst-imager
 topst-imager
 ```
 

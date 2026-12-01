@@ -11,6 +11,21 @@ Laden Sie TOPST Imager herunter, um Betriebssystem- oder Firmware-Images auf TOP
 | Windows 10 / 11 | x86_64 | [Für Windows herunterladen (.zip)](https://topst-downloads.s3.ap-northeast-2.amazonaws.com/App/TOPST-Imager-0.9.0-b-Windows-x64.zip) | 28.4 MB |
 | Ubuntu / Debian | amd64 | [Für Linux herunterladen (.tar.gz)](https://topst-downloads.s3.ap-northeast-2.amazonaws.com/App/TOPST-Imager-0.9.0-b-Linux-amd64.tar.gz) | 52.5 MB |
 
+## Über das Ubuntu-PPA installieren
+
+Unter Ubuntu 22.04 / 24.04 / 26.04 LTS (`amd64`) können Sie TOPST Imager aus dem [TOPST-PPA](https://launchpad.net/~telechips-topst/+archive/ubuntu/topst-imager) installieren. Öffnen Sie ein Terminal und führen Sie folgende Befehle aus:
+
+```bash
+sudo add-apt-repository ppa:telechips-topst/topst-imager
+sudo apt update
+sudo apt install topst-imager
+topst-imager
+```
+
+Fügen Sie das PPA auf jedem PC einmalig hinzu. Falls `add-apt-repository` nicht verfügbar ist, führen Sie `sudo apt update` und `sudo apt install software-properties-common` aus und versuchen Sie es erneut. Das PPA ist für Ubuntu vorgesehen; installieren Sie unter Debian das heruntergeladene `.deb`-Paket.
+
+Starten Sie `topst-imager` **ohne `sudo`**.
+
 ## Paketinhalt
 
 - Windows-ZIP: Installations-EXE, `SHA256SUMS.txt` und eine koreanisch-/englischsprachige `README.txt`.

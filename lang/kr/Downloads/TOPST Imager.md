@@ -11,6 +11,21 @@ TOPST D3-G, AI-G, VCP-G 보드에 운영체제 또는 펌웨어 이미지를 설
 | Windows 10 / 11 | x86_64 | [Windows용 다운로드 (.zip)](https://topst-downloads.s3.ap-northeast-2.amazonaws.com/App/TOPST-Imager-0.9.0-b-Windows-x64.zip) | 28.4 MB |
 | Ubuntu / Debian | amd64 | [Linux용 다운로드 (.tar.gz)](https://topst-downloads.s3.ap-northeast-2.amazonaws.com/App/TOPST-Imager-0.9.0-b-Linux-amd64.tar.gz) | 52.5 MB |
 
+## Ubuntu에서 PPA로 설치
+
+Ubuntu 22.04 / 24.04 / 26.04 LTS(`amd64`)에서는 [TOPST PPA](https://launchpad.net/~telechips-topst/+archive/ubuntu/topst-imager)로 TOPST Imager를 설치할 수 있습니다. 터미널을 열고 다음 명령을 실행합니다.
+
+```bash
+sudo add-apt-repository ppa:telechips-topst/topst-imager
+sudo apt update
+sudo apt install topst-imager
+topst-imager
+```
+
+PPA 등록은 PC마다 최초 한 번만 진행합니다. `add-apt-repository` 명령이 없다면 `sudo apt update`와 `sudo apt install software-properties-common`을 실행한 뒤 다시 시도하세요. PPA는 Ubuntu용이며, Debian에서는 다운로드한 `.deb` 패키지로 설치합니다.
+
+`topst-imager`는 **`sudo` 없이** 실행합니다.
+
 ## 배포 파일 구성
 
 - Windows ZIP: 설치 EXE, `SHA256SUMS.txt`, 한국어·영어 `README.txt`.

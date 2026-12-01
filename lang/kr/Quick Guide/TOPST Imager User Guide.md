@@ -325,9 +325,22 @@ TOPST Imager는 일반 사용자로 실행하세요. 관리자 권한은 패키�
 
 ### 1.2 설치
 
-사용하는 OS를 지원하는 공식 `.deb` 패키지를 사용합니다. **v0.9.0-b**의 Debian 패키지 버전은 **`0.9.0~b`**이며 파일 이름은 `topst-imager_0.9.0~b_amd64.deb`입니다.
+**Ubuntu에서 PPA로 설치**
+
+Ubuntu 22.04 / 24.04 / 26.04 LTS(`amd64`)에서는 [TOPST PPA](https://launchpad.net/~telechips-topst/+archive/ubuntu/topst-imager)로 TOPST Imager를 설치할 수 있습니다. 터미널을 열고 다음 명령을 실행합니다.
+
+```bash
+sudo add-apt-repository ppa:telechips-topst/topst-imager
+sudo apt update
+sudo apt install topst-imager
+topst-imager
+```
+
+PPA 등록은 PC마다 최초 한 번만 진행합니다. `add-apt-repository` 명령이 없다면 `sudo apt update`와 `sudo apt install software-properties-common`을 실행한 뒤 다시 시도하세요. PPA는 Ubuntu용이며, Debian에서는 다운로드한 `.deb` 패키지로 설치합니다.
 
 **다운로드한 패키지로 설치**
+
+사용하는 OS를 지원하는 공식 `.deb` 패키지를 사용합니다. **v0.9.0-b**의 Debian 패키지 버전은 **`0.9.0~b`**이며 파일 이름은 `topst-imager_0.9.0~b_amd64.deb`입니다.
 
 [TOPST Imager 다운로드](https://topst.ai/tech/docs?page=Downloads/TOPST+Imager.md)에서 Linux용 tar.gz를 다운로드하고 압축을 해제합니다. 압축을 해제한 폴더에서 터미널을 열고 다음 명령을 실행합니다.
 
@@ -335,16 +348,6 @@ TOPST Imager는 일반 사용자로 실행하세요. 관리자 권한은 패키�
 sha256sum -c SHA256SUMS.txt
 sudo apt update
 sudo apt install ./topst-imager_0.9.0~b_amd64.deb
-topst-imager
-```
-
-**APT로 설치**
-
-터미널을 열고 다음 명령을 실행합니다.
-
-```bash
-sudo apt update
-sudo apt install topst-imager
 topst-imager
 ```
 

@@ -325,9 +325,22 @@ TOPST Imager ตรวจสอบการตั้งค่าเท่าน�
 
 ### 1.2 การติดตั้ง
 
-ใช้แพ็กเกจ `.deb` ทางการสำหรับ OS รุ่นที่รองรับ สำหรับ **v0.9.0-b** เวอร์ชันแพ็กเกจ Debian คือ **`0.9.0~b`** และชื่อไฟล์คือ `topst-imager_0.9.0~b_amd64.deb`
+**ติดตั้งผ่าน Ubuntu PPA**
+
+บน Ubuntu 22.04 / 24.04 / 26.04 LTS (`amd64`) สามารถติดตั้ง TOPST Imager จาก [TOPST PPA](https://launchpad.net/~telechips-topst/+archive/ubuntu/topst-imager) ได้ เปิดเทอร์มินัลแล้วรันคำสั่งต่อไปนี้:
+
+```bash
+sudo add-apt-repository ppa:telechips-topst/topst-imager
+sudo apt update
+sudo apt install topst-imager
+topst-imager
+```
+
+เพิ่ม PPA เพียงครั้งแรกบน PC แต่ละเครื่อง หากไม่พบคำสั่ง `add-apt-repository` ให้รัน `sudo apt update` และ `sudo apt install software-properties-common` แล้วลองใหม่ PPA นี้ใช้สำหรับ Ubuntu ส่วน Debian ให้ติดตั้งแพ็กเกจ `.deb` ที่ดาวน์โหลดมา
 
 **ติดตั้งแพ็กเกจที่ดาวน์โหลด**
+
+ใช้แพ็กเกจ `.deb` ทางการสำหรับ OS รุ่นที่รองรับ สำหรับ **v0.9.0-b** เวอร์ชันแพ็กเกจ Debian คือ **`0.9.0~b`** และชื่อไฟล์คือ `topst-imager_0.9.0~b_amd64.deb`
 
 ดาวน์โหลด Linux tar.gz จาก[ดาวน์โหลด TOPST Imager](https://topst.ai/tech/docs?page=Downloads/TOPST+Imager.md) แล้วแตกไฟล์ เปิดเทอร์มินัลในโฟลเดอร์ที่แตกไฟล์แล้วรันคำสั่งต่อไปนี้:
 
@@ -335,16 +348,6 @@ TOPST Imager ตรวจสอบการตั้งค่าเท่าน�
 sha256sum -c SHA256SUMS.txt
 sudo apt update
 sudo apt install ./topst-imager_0.9.0~b_amd64.deb
-topst-imager
-```
-
-**ติดตั้งด้วย APT**
-
-เปิดเทอร์มินัลและรันคำสั่งต่อไปนี้:
-
-```bash
-sudo apt update
-sudo apt install topst-imager
 topst-imager
 ```
 

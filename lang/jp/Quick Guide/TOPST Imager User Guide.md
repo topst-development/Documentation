@@ -325,9 +325,22 @@ TOPST Imager は通常のユーザーとして実行します。管理者権限�
 
 ### 1.2 インストール
 
-利用する OS に対応した公式 `.deb` パッケージを使用します。**v0.9.0-b** の Debian バージョンは **`0.9.0~b`**、ファイル名は `topst-imager_0.9.0~b_amd64.deb` です。
+**Ubuntu PPA からインストール**
+
+Ubuntu 22.04 / 24.04 / 26.04 LTS（`amd64`）では、[TOPST PPA](https://launchpad.net/~telechips-topst/+archive/ubuntu/topst-imager) から TOPST Imager をインストールできます。ターミナルを開き、次のコマンドを実行します。
+
+```bash
+sudo add-apt-repository ppa:telechips-topst/topst-imager
+sudo apt update
+sudo apt install topst-imager
+topst-imager
+```
+
+PPA の登録は PC ごとに初回のみ行います。`add-apt-repository` が見つからない場合は、`sudo apt update` と `sudo apt install software-properties-common` を実行してから再試行してください。PPA は Ubuntu 用です。Debian ではダウンロードした `.deb` パッケージをインストールします。
 
 **ダウンロードしたパッケージからインストール**
+
+利用する OS に対応した公式 `.deb` パッケージを使用します。**v0.9.0-b** の Debian バージョンは **`0.9.0~b`**、ファイル名は `topst-imager_0.9.0~b_amd64.deb` です。
 
 [TOPST Imager ダウンロード](https://topst.ai/tech/docs?page=Downloads/TOPST+Imager.md)から Linux 用 tar.gz をダウンロードして展開します。展開したフォルダーでターミナルを開き、次のコマンドを実行します。
 
@@ -335,16 +348,6 @@ TOPST Imager は通常のユーザーとして実行します。管理者権限�
 sha256sum -c SHA256SUMS.txt
 sudo apt update
 sudo apt install ./topst-imager_0.9.0~b_amd64.deb
-topst-imager
-```
-
-**APT でインストール**
-
-ターミナルを開き、次のコマンドを実行します。
-
-```bash
-sudo apt update
-sudo apt install topst-imager
 topst-imager
 ```
 

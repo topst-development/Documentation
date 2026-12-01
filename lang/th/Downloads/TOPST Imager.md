@@ -11,6 +11,21 @@
 | Windows 10 / 11 | x86_64 | [ดาวน์โหลดสำหรับ Windows (.zip)](https://topst-downloads.s3.ap-northeast-2.amazonaws.com/App/TOPST-Imager-0.9.0-b-Windows-x64.zip) | 28.4 MB |
 | Ubuntu / Debian | amd64 | [ดาวน์โหลดสำหรับ Linux (.tar.gz)](https://topst-downloads.s3.ap-northeast-2.amazonaws.com/App/TOPST-Imager-0.9.0-b-Linux-amd64.tar.gz) | 52.5 MB |
 
+## ติดตั้งผ่าน Ubuntu PPA
+
+บน Ubuntu 22.04 / 24.04 / 26.04 LTS (`amd64`) สามารถติดตั้ง TOPST Imager จาก [TOPST PPA](https://launchpad.net/~telechips-topst/+archive/ubuntu/topst-imager) ได้ เปิดเทอร์มินัลแล้วรันคำสั่งต่อไปนี้:
+
+```bash
+sudo add-apt-repository ppa:telechips-topst/topst-imager
+sudo apt update
+sudo apt install topst-imager
+topst-imager
+```
+
+เพิ่ม PPA เพียงครั้งแรกบน PC แต่ละเครื่อง หากไม่พบคำสั่ง `add-apt-repository` ให้รัน `sudo apt update` และ `sudo apt install software-properties-common` แล้วลองใหม่ PPA นี้ใช้สำหรับ Ubuntu ส่วน Debian ให้ติดตั้งแพ็กเกจ `.deb` ที่ดาวน์โหลดมา
+
+รัน `topst-imager` **โดยไม่ใช้ `sudo`**
+
 ## ไฟล์ในแพ็กเกจ
 
 - Windows ZIP: ไฟล์ติดตั้ง EXE, `SHA256SUMS.txt` และ `README.txt` ภาษาเกาหลี/อังกฤษ

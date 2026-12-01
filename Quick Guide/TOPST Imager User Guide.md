@@ -325,9 +325,22 @@ Start TOPST Imager as your normal user. Administrator permission is used to inst
 
 ### 1.2 Installation
 
-Use the official `.deb` package for your supported OS. For **v0.9.0-b**, the Debian package version is **`0.9.0~b`** and the filename is `topst-imager_0.9.0~b_amd64.deb`.
+**Install using the Ubuntu PPA**
+
+On Ubuntu 22.04 / 24.04 / 26.04 LTS (`amd64`), install TOPST Imager from the [TOPST PPA](https://launchpad.net/~telechips-topst/+archive/ubuntu/topst-imager). Open a terminal and run:
+
+```bash
+sudo add-apt-repository ppa:telechips-topst/topst-imager
+sudo apt update
+sudo apt install topst-imager
+topst-imager
+```
+
+Add the PPA once per PC. If `add-apt-repository` is unavailable, run `sudo apt update` and `sudo apt install software-properties-common`, then retry. The PPA is for Ubuntu; on Debian, install the downloaded `.deb` package.
 
 **Install the downloaded package**
+
+Use the official `.deb` package for your supported OS. For **v0.9.0-b**, the Debian package version is **`0.9.0~b`** and the filename is `topst-imager_0.9.0~b_amd64.deb`.
 
 Download the Linux tar.gz from [TOPST Imager downloads](https://topst.ai/tech/docs?page=Downloads/TOPST+Imager.md) and extract it. Open a terminal in the extracted folder and run:
 
@@ -335,16 +348,6 @@ Download the Linux tar.gz from [TOPST Imager downloads](https://topst.ai/tech/do
 sha256sum -c SHA256SUMS.txt
 sudo apt update
 sudo apt install ./topst-imager_0.9.0~b_amd64.deb
-topst-imager
-```
-
-**Install using APT**
-
-Open a terminal and run:
-
-```bash
-sudo apt update
-sudo apt install topst-imager
 topst-imager
 ```
 

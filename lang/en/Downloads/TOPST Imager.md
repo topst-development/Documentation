@@ -11,6 +11,21 @@ Download TOPST Imager to install operating system or firmware images on TOPST D3
 | Windows 10 / 11 | x86_64 | [Download for Windows (.zip)](https://topst-downloads.s3.ap-northeast-2.amazonaws.com/App/TOPST-Imager-0.9.0-b-Windows-x64.zip) | 28.4 MB |
 | Ubuntu / Debian | amd64 | [Download for Linux (.tar.gz)](https://topst-downloads.s3.ap-northeast-2.amazonaws.com/App/TOPST-Imager-0.9.0-b-Linux-amd64.tar.gz) | 52.5 MB |
 
+## Install using the Ubuntu PPA
+
+On Ubuntu 22.04 / 24.04 / 26.04 LTS (`amd64`), install TOPST Imager from the [TOPST PPA](https://launchpad.net/~telechips-topst/+archive/ubuntu/topst-imager). Open a terminal and run:
+
+```bash
+sudo add-apt-repository ppa:telechips-topst/topst-imager
+sudo apt update
+sudo apt install topst-imager
+topst-imager
+```
+
+Add the PPA once per PC. If `add-apt-repository` is unavailable, run `sudo apt update` and `sudo apt install software-properties-common`, then retry. The PPA is for Ubuntu; on Debian, install the downloaded `.deb` package.
+
+Run `topst-imager` **without `sudo`**.
+
 ## Package contents
 
 - Windows ZIP: the installation EXE, `SHA256SUMS.txt` and a Korean/English `README.txt`.
