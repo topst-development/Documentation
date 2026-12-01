@@ -340,7 +340,7 @@ PPA 등록은 PC마다 최초 한 번만 진행합니다. `add-apt-repository` �
 
 **다운로드한 패키지로 설치**
 
-사용하는 OS를 지원하는 공식 `.deb` 패키지를 사용합니다. **v0.9.0-b**의 Debian 패키지 버전은 **`0.9.0~b`**이며 파일 이름은 `topst-imager_0.9.0~b_amd64.deb`입니다.
+사용하는 OS를 지원하는 공식 `.deb` 패키지를 사용합니다. **v0.9.0-b**의 Debian 패키지 버전은 **0.9.0~b**이며 파일 이름은 `topst-imager_0.9.0~b_amd64.deb`입니다.
 
 [TOPST Imager 다운로드](https://topst.ai/tech/docs?page=Downloads/TOPST+Imager.md)에서 Linux용 tar.gz를 다운로드하고 압축을 해제합니다. 압축을 해제한 폴더에서 터미널을 열고 다음 명령을 실행합니다.
 

@@ -340,7 +340,7 @@ Fügen Sie das PPA auf jedem PC einmalig hinzu. Falls `add-apt-repository` nicht
 
 **Heruntergeladenes Paket installieren**
 
-Verwenden Sie das offizielle `.deb`-Paket für Ihr unterstütztes Betriebssystem. Für **v0.9.0-b** lautet die Debian-Paketversion **`0.9.0~b`** und der Dateiname `topst-imager_0.9.0~b_amd64.deb`.
+Verwenden Sie das offizielle `.deb`-Paket für Ihr unterstütztes Betriebssystem. Für **v0.9.0-b** lautet die Debian-Paketversion **0.9.0~b** und der Dateiname `topst-imager_0.9.0~b_amd64.deb`.
 
 Laden Sie die Linux-tar.gz-Datei von [TOPST Imager Downloads](https://topst.ai/tech/docs?page=Downloads/TOPST+Imager.md) herunter und entpacken Sie sie. Öffnen Sie im entpackten Ordner ein Terminal und führen Sie Folgendes aus:
 

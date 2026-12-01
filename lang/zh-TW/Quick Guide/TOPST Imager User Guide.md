@@ -340,7 +340,7 @@ topst-imager
 
 **安裝下載的套件**
 
-請使用適用於目前受支援 OS 的官方 `.deb` 套件。**v0.9.0-b** 對應的 Debian 套件版本為 **`0.9.0~b`**，檔名為 `topst-imager_0.9.0~b_amd64.deb`。
+請使用適用於目前受支援 OS 的官方 `.deb` 套件。**v0.9.0-b** 對應的 Debian 套件版本為 **0.9.0~b**，檔名為 `topst-imager_0.9.0~b_amd64.deb`。
 
 從[TOPST Imager 下載](https://topst.ai/tech/docs?page=Downloads/TOPST+Imager.md)下載 Linux tar.gz 並解壓縮。在解壓縮後的資料夾開啟終端機，執行以下指令：
 
